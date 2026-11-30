@@ -21,6 +21,17 @@ NOTE: this replaces all events (global and specific) with this new set.
 each boss scenario has its own file and will use this file to handle setup and teardown.
 */
 
+/*
+might want to add a CurrentScenario field to the game. 
+
+and have it call the scenario to ask if theres any per tick behavior to do, like spreading like river/neville does
+*/
+
+const startNewScenario = (scenario) => {
+    clearPreviousScenario(game);
+    injectNewScenarioAndOnlyInject(scenario);
+}
+
 //NOTE: this can not be undone. this will even unwire things like the meeting blorbos in their locations
 const clearPreviousScenario = (game) => {
     //clear out generalEvents
@@ -46,7 +57,7 @@ const clearPreviousScenario = (game) => {
 
 
 //no matter what you inject, basic things like shopping, hydration, turning into a mannequin (and camille stabbing you if you get harvest fruit sometimes) will happen
-const injectNewScenario = (scenario) => {
+const injectNewScenarioAndOnlyInject = (scenario) => {
     console.log("JR NOTE: injecting new scenario: ", scenario)
     generalEvents = generalEvents.concat(scenario.generalEvents);
     for (let row of game.map) {
@@ -73,7 +84,7 @@ const testStartingNewScenario = () => {
     //reminder that hashmaps use string literal, so BURIED is "BURIED", not the string in the const BURIED
     const testScenario = new Scenario("A test scenario has started. Oops all guns.", [parkerEncounter], { 'buried': parkerEncounter });
     clearPreviousScenario(game);
-    injectNewScenario(testScenario);
+    injectNewScenarioAndOnlyInject(testScenario);
 }
 
 
@@ -86,6 +97,11 @@ class Scenario {
         this.introText = introText;
         this.generalEvents = generalEvents;
         this.theme_events = theme_events;
+    }
+
+    trigger = () => {
+        console.warn("JR NOTE: default trigger happening, you don't want this, it should be overriden")
+        return true;
     }
 
 }
