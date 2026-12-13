@@ -93,6 +93,7 @@ class Game {
     //each row is a row in the map
     //each cell is either undefined or a room in the mall
     map = [];
+    scenarios = [];
     constructor(rand, eatWastesAutomatically, abMode = false) {
         //because i was dumb enough to make general events a global variable it caused AB to be haunted by thousands of wailing ria's, certain that Camille was dead (when she just had died in a previous universe),and because it would be too hard to make it not global, just have every game reset it
         generalEvents = [...generalEventsOriginal];
@@ -103,8 +104,7 @@ class Game {
         this.players = randomParty(rand);
         this.addLoopingPlayersIfAny();
         this.syncToPlayers();
-
-
+        this.scenarios = [new CopScenario(), new AlyaScenario()]
     }
 
     syncToPlayers = () => {
@@ -363,7 +363,7 @@ class Game {
                 globalDataObject.passwordsDugInto = [];
             }
             let isOld = (achievement && achievement.password) ? (globalDataObject.passwordsDugInto.includes(achievement.password)) : true;
-  
+
             generateAchievementPill(unique_event, true, !isOld, container)
         }
     }
@@ -415,7 +415,7 @@ class Game {
         }
         this.current_tick++;
         if (this.current_tick === 1) {
-           // console.log("JR NOTE: removing arrow")
+            // console.log("JR NOTE: removing arrow")
             const clickHere = document.querySelector(".click-here");
             if (clickHere) {
                 clickHere.classList.remove("click-here")
@@ -442,6 +442,7 @@ class Game {
             return;
         }
 
+        this.scenarioTick(parent);
         this.movementAndInterctionTick(parent)
         this.eventTick(parent);
         //once done ticking each location with blood in it, render the current state of the mall
@@ -646,6 +647,29 @@ class Game {
             }
         }
         return ret;
+    }
+
+    //scenarios replace all events and have a custom intro text
+    //kinda mini big bad engine from sburbsim
+    scenarioTick = (parent) => {
+        if (this.finished) {
+            return;
+        }
+
+        //i recently learned you don't need to do let for for loops because its scoped, one per loop
+        for (const s of this.scenarios) {
+            if (s.triggered()) {
+                //once its triggered thats done, this scenario has dibs (else it will keep triggering)
+                this.scenarios = [];
+                const tick_container = createElementWithClassAndParent("div", parent, "story-beat");
+                const header = createElementWithClassAndParent("h2", tick_container, "story-title");
+                header.innerText = `New Scenario:  ${s.name}`;
+                const start_phrase = createElementWithClassAndParent("div", tick_container, "sub-story-beat");
+                start_phrase.innerHTML = s.introText;
+                startNewScenario(s);
+
+            }
+        }
     }
 
     eventTick = (parent) => {
@@ -1496,13 +1520,13 @@ its so normal
             const ele = createElementWithClassAndParent("p", intro_container, "sub-story-beat");
             let text = "";
 
-            if(player.corrupted){
+            if (player.corrupted) {
                 text = `For some reason a figure made entirely of ${player.mannequin_type} is here. ${player.nameHTML()}...somehow you think that as you gaze upon them.`;
             } else if (player.wasted && !player.isStartingToFeelMonstrous()) {
                 text = `... ${player.nameHTML()} is here as well. They rave of loops and spirals and no longer have a name. Their lips are stained black with the Harvest Fruit they already partook of. They will not explain why they have joined this expedition but something about them is strangely familiar...`;
             } else if (player.wasted && player.isStartingToFeelMonstrous()) {
                 text = `... ${player.nameHTML()} lurks in a corner. There is something inhuman about them that only comes out occasionally.`;
-            }else if (player.leader) {
+            } else if (player.leader) {
                 text = `Leading the Faithful is ${player.nameHTML()}, or as they would soon come to be known, ${player.titleHTML()}.`
             } else {
                 text = `There was also ${player.nameHTML()}, or as they would soon come to be known, ${player.titleHTML()}.`

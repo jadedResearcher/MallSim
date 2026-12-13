@@ -90,7 +90,8 @@ const testStartingNewScenario = () => {
 
 //every scenario has its own general events and theme_locations, as well as its intro text
 class Scenario {
-    introText = "A generic new scene has started."
+    name = "Generic Scenario"
+    introText = "A generic new scenario has started."
     generalEvents = []; //array of events
     theme_events = {}; //theme key , array of events pairs (will be injected into theme locations)
     constructor(introText, generalEvents, theme_events) {
@@ -99,7 +100,7 @@ class Scenario {
         this.theme_events = theme_events;
     }
 
-    trigger = () => {
+    triggered = () => {
         console.warn("JR NOTE: default trigger happening, you don't want this, it should be overriden")
         return true;
     }

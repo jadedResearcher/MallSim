@@ -13,7 +13,9 @@ Any cultist dying for any reason or having anything stolen.
 
 */
 
+//do not forget to add to index.html manually, or add to the list of files index.js will inject
 class CopScenario extends Scenario {
+    name = "Cops Arrive"
 
     constructor() {
         const introText = `Outside the mall, in the open air parking lot, red and blue lights begin to flash. 
@@ -32,6 +34,13 @@ class CopScenario extends Scenario {
         //const te = { 'buried': parkerEncounter }
         //const theme_events = {}
     };
+
+    triggered = () => {
+
+        //1076 can be used to report a prowler
+        return game.rand.initial_seed % 1076 === 0 && game.rand.nextDouble() > 0.95;
+    }
+
 
     createGeneralEvents = () => {
         const ret = [];
