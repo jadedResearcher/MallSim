@@ -63,8 +63,23 @@ class AlyaScenario extends Scenario {
 
             const ele = createElementWithClassAndParent("div", cont, "sub-story-beat");
             const target = game.rand.pickFrom(location.livingPlayers());
+            const target_highest_stat = target.highestStat();
 
-            ele.innerHTML = `${target.nameHTML()} is approached by a small black cat, purring and demanding pettings. This is correct, the Westerville Mall decides. Shopping can wait.`;
+            if (target_highest_stat.key === MIND_METAL_STAT) {
+                ele.innerHTML = `${target.nameHTML()} finds a small black cat, intently focused on getting up as high as possible. They watch, memorized, as she figures out a complex pathway simply to get on top of a pile of moldy boxes stacked near a beam that fell through a ceiling panel and sit smuggly inside the drop ceiling.`;
+            } else if (target_highest_stat.key === EYES_METAL_STAT) {
+                ele.innerHTML = `${target.nameHTML()} suddenly feels like they are being watched. Out of the shadow wide golden eyes are staring at them, and they realize they are coming closer. A small black cat trots out of the void, making unbroken eye contact, clearly making a beeline towards ${target.nameHTML()}. It is time for pettings.`;
+            } else if (target_highest_stat.key === TONGUE_METAL_STAT) {
+                ele.innerHTML = `${target.nameHTML()} hears a faint rumble and then feels something brush against their leg. Before they can scream, they realize its a small black cat, purring and rubbing up against them. She is very charming.`;
+            } else if (target_highest_stat.key === ARMS_METAL_STAT) {
+                ele.innerHTML = `${target.nameHTML()} is suddenly bowled over by a small black cat, taking matters into her own hands. She sits, purring, on their chest. Apparently the snugglest are mandatory.`;
+            } else if (target_highest_stat.key === LEGS_METAL_STAT) {
+                ele.innerHTML = `${target.nameHTML()} is about to open a door to move through the mall when a small black cat darts through their legs. As they move, the cat apparently has decided to make a game of any room ${target.nameHTML()} enters first, sprinting at the last moment each time.`;
+            } else {
+                ele.innerHTML = `${target.nameHTML()} is approached by a small black cat, purring and demanding pettings. This is correct, the Westerville Mall decides. Shopping can wait.`;
+
+            }
+
         }
         //she was named because it meant 'high', sounded like 'all' and was also a char in miraculous lady bug
         const alyaScene = makeEventSubType("Alya Encounter", alyaCheck, alyaResult);
