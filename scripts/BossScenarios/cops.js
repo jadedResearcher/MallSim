@@ -38,7 +38,7 @@ class CopScenario extends Scenario {
     triggered = () => {
 
         //1076 can be used to report a prowler
-        return game.rand.initial_seed % 1076 === 0 && game.rand.nextDouble() > 0.95;
+        return game.rand.initial_seed % 1076 === 0 && game.rand.nextDouble() > 0.95 && (game.theme_keys.includes(STEALING) || game.theme_keys.includes(KILLING));
     }
 
 

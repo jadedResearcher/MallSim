@@ -27,7 +27,7 @@ class AlyaScenario extends Scenario {
     name = "Alya Arrives"
 
     constructor() {
-        const introText = `There is a small black cat, resting comfortably very high up. She looks well fed and happy. Today, the mall is hers.
+        const introText = `<img src='http://farragofiction.com/CatalystsBathroomSim/audio_utils/weird_sounds/weird_video/WeirdGifs/alya_shrine.gif'><br><Br>There is a small black cat, resting comfortably very high up. She looks well fed and happy. Today, the mall is hers.
         `;
         super(introText, [], {})
 
