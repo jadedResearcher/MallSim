@@ -780,10 +780,10 @@ const ghoulHalloweenapplyResult = (game, location, parent, me) => {
 
     const shopper = game.rand.pickFrom(location.livingPlayers());
     ele.innerHTML = `It's <a target='_blank' href='https://laughing.observer/Lavinraca/'>Lavinraca</a> season and we all know what that means!`;
-    const personal_adj = game.rand.nextDouble()>0.5 ? game.rand.pickFrom(["Spooky", "Spine-Chilling", "Horror", "Scary", "Spoopy", "Terrifying", "Horrific", "Blood-Curdling"]) : pickARandomThemeFromListAndGrabKey(game.rand, location.theme_keys, ADJ, true);
+    const personal_adj = game.rand.nextDouble() > 0.5 ? game.rand.pickFrom(["Spooky", "Spine-Chilling", "Horror", "Scary", "Spoopy", "Terrifying", "Horrific", "Blood-Curdling"]) : pickARandomThemeFromListAndGrabKey(game.rand, location.theme_keys, ADJ, true);
 
-    
-    const spookyItems = ["Mask","Candy","Costume","Skull","Outfit","Decoration"]
+
+    const spookyItems = ["Mask", "Candy", "Costume", "Skull", "Outfit", "Decoration"]
     const item = new Item(`${personal_adj} ${game.rand.pickFrom(spookyItems)}`, `${shopper.nameHTML()} found this in the ${location.longer_name}!`, false)
 
     ele.innerHTML += `<br><br>The Westerville Mall has decided ${shopper.nameHTML()} is a shopper! They stumble upon a ${item.name} at too good a deal to turn down (its a free gift!).  `;
@@ -2357,11 +2357,19 @@ const wastesDoBullshitapplyResult = (game, location, parent, me) => {
 
         ele.innerHTML += `Some sort of..."Eyes" from beyond reality? <img alt=${file} title=${file} src='${file}'>`;
     } else {
-        if (game.rand.nextDouble() > 0.5) {
+        if (game.rand.nextDouble() > 0.6) {
             const cleanUpRandomComment = () => {
                 return game.rand.pickFrom(ominousCodeComments).replaceAll(/\n/g, "<br>")
             }
             ele.innerHTML += `Some sort of...comments from the creator of reality? <div class='ominous-code-comment'>${cleanUpRandomComment()}</div><div class='ominous-code-comment'>${cleanUpRandomComment()}</div><div class='ominous-code-comment'>${cleanUpRandomComment()}</div>`;
+
+        } else if (game.rand.nextDouble() > 0.6) {
+            me.chosen_name = "Clown Lore For A Friend"
+
+            //maccus wanted to sacrifice their lore to zampanio, who am i to say no
+            const options = ["https://laughing.observer/LTESim/images/maccus0.jpg", "https://laughing.observer/LTESim/images/maccus1.jpg", "https://laughing.observer/LTESim/images/maccus2.jpg"];
+            const file = pickFrom(options);
+            ele.innerHTML += `Some sort of..."Clown" from beyond reality? <a target='_blank' href='${file}'><img alt=${file} title=${file} src='${file}'></a><Br><Br>They squint, then realize with their Wasted eyes that you can click to view the full thing, though it will open in a ...new....tab? They aren't sure what a tab is in relation to reality, but at the very least it won't destroy the reality of the mall they are in if they do so ....so...that's...good???`;
 
         } else {
             const log = game.rand.pickFrom(Object.keys(dev_log))
@@ -2775,14 +2783,14 @@ const devonaHuntingapplyResult = (game, location, parent, me) => {
             sinner = player;
         }
 
-        if(player.wasted && !player.dead){
+        if (player.wasted && !player.dead) {
             hunter = player;
         }
     }
 
     const ele = createElementWithClassAndParent("div", cont, "sub-story-beat");
 
-if(hunter){
+    if (hunter) {
         /*
             IC wrote a fic in which a Wasted cultist
             described knowing how to counter the Hunting Birds
@@ -2840,7 +2848,7 @@ ${sinner.nameHTML()} never knows why they were targeted for death, but they see 
             <img src='http://farragofiction.com/CatalystsBathroomSim/audio_utils/weird_sounds/weird_video/WeirdGifs/Breaching_Devona_pixel_by_the_guide_ofhunters.gif'>
     `;
 
-        me.chosen_name = "Torn To Pieces And Devoured"
+    me.chosen_name = "Torn To Pieces And Devoured"
 
     sinner.kill("only a few recognizable body parts remain, with dull chunks torn out of them by a monstrous beak"); //devona will eat literally anything, especially if its intense
 
@@ -3032,14 +3040,14 @@ const nevilleHuntingapplyResult = (game, location, parent, me) => {
             sinner = player;
         }
 
-        if(player.wasted && !player.dead){
+        if (player.wasted && !player.dead) {
             hunter = player;
         }
     }
 
     const ele = createElementWithClassAndParent("div", cont, "sub-story-beat");
 
-    if(hunter){
+    if (hunter) {
         /*
             IC wrote a fic in which a Wasted cultist
             described knowing how to counter the Hunting Birds

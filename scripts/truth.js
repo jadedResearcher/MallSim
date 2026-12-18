@@ -366,7 +366,7 @@ wireUpAchievement("River Encounter", "infinite parking lot", "Parker reported, i
 wireUpAchievement("Mannequin Realization", "the end is never the end", "The end is never the end.");
 wireUpAchievement("Skinned Orange Eyed Bird", "skinned", "In Truth, a lot of the horror elements come from IC.");
 wireUpAchievement("Skinned Blue Eyed Bird", "bird", "In Truth, JR often hesitates to make anything too scary. Usually.");
-
+wireUpAchievement("Clown Lore For A Friend", "honk", "Ah. A relative of the Scarecrow I see.")
 
 
 //wireUpAchievement("Wrong", "test_password", "TBD");

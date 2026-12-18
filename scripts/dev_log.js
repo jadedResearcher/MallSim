@@ -1,6 +1,27 @@
 const dev_log = {}
 //http://farragofiction.com/CatalystsBathroomSim/NORTH/EAST/EAST/NORTH/bathroom.html?list=http%3A%2F%2Ffarragofiction.com%2FColonistsEyes5%2F&filter=quest
 
+dev_log["12/17/26"] = `Clowns are more real than they were before.
+also
+think i have an idea for a 'scenario' that is just an embedded virtual pet game
+i wAS gonna do pure boss scenarios for my winter break but
+i miss alya
+little black cat with her huge big golden eyes
+only two years old
+taken too soon
+i want to
+do more that make me 
+remember her
+i made wigglersim during my personal apocalypse
+so long ago now
+almost ten years ago
+isn't that wild
+why not
+make zampanio's version
+during a time of grief
+`;
+
+
 dev_log["12/12/26"] = `she will never be alone again`
 dev_log["11/21/26"] = `lol
 cultists are no frozen in a rictus of terror at the entrance to the mall
