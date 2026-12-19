@@ -1866,11 +1866,11 @@ const parkerEncounterapplyResult = (game, location, parent, me) => {
 
 </p><p>The guy in the wall says he would NEVER miss seeing Hatsune Miku. And, with a strangely dry sob in his voice, says he also used to be something of a sharpshooter, back in the day. He is good at seeing things far away.  
 
-</p><p>the wall guy says he gets being a fan of something bigger than oneself. Hatsune Mikue. The Harvest. They're both great ladies.
+</p><p>The wall guy says he gets being a fan of something bigger than oneself. Hatsune Mikue. The Harvest. They're both great ladies.
 
-</p><p>The lone visible eye within the wall tears up a bit and NAME listens to a fifteen minute ramble about how great Hatsune Miku is and how if the Harvest could sing, she'd probably sound like Miku because of her TV head.
+</p><p>The lone visible eye within the wall tears up a bit and ${playerFormerName} listens to a fifteen minute ramble about how great Hatsune Miku is and how if the Harvest could sing, she'd probably sound like Miku because of her TV head.
 
-</p><p>When he finishes, he thrusts a hand out of the wall, the drywall of it parting like dust and offers NAME a single DUSTY HARVEST FRUIT.
+</p><p>When he finishes, he thrusts a hand out of the wall, the drywall of it parting like dust and offers ${playerFormerName} a single DUSTY HARVEST FRUIT.
 </p>`;
         player.addItemToInventory(game, new Item("Dusty Harvest Fruit", `The mysterious wall man, who called himself 'Parker', handed this to ${player.nameHTML()}`), ele2)
         return;
