@@ -28,7 +28,7 @@ a:hover {
 }
 
 .scanline {
-  width: 1200px;
+  width: 1000px;
   height: 100px;
   z-index: 8;
   background: linear-gradient(0deg,

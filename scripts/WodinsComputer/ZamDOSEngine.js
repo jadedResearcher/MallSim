@@ -1,7 +1,6 @@
 
 
 const defaultSpeed = 66;
-console.log("JR NOTE: transcript loaded")
 
 const createElementWithIdAndParent = (eleName, parent, id, className) => {
     const ele = createElementWithId(eleName, id, className);
@@ -21,7 +20,7 @@ const createElementWithId = (eleName, id, className) => {
 
 }
 
-class TranscriptEngine {
+class ZamDOSEngine {
     typing = false;
 
     speed = defaultSpeed;
@@ -29,10 +28,24 @@ class TranscriptEngine {
     text = "";
     parent;
     form;
+    clickyNoises;
     constructor(text, parent) {
         this.parent = parent;
         this.text = text;
         this.init();
+        this.clickyNoises = new KeyboardClickyNoises();
+        document.addEventListener('keydown', (event) => {
+            // Ignore held-down keys firing repeatedly
+            if (event.repeat) return;
+
+            this.clickyNoises.click();
+        });
+        document.addEventListener('keyup', (event) => {
+            // Ignore held-down keys firing repeatedly
+            if (event.repeat) return;
+
+            this.clickyNoises.click();
+        });
     }
 
     init = () => {
@@ -88,10 +101,9 @@ class TranscriptEngine {
         this.clickAudio.play();
         for (let line of lines) {
             if (line.trim() !== "") {
-                const element = document.createElement("a");
+                const element = document.createElement("span");
                 terminal.append(element);
                 element.innerHTML = line;
-                element.href = "http://farragofiction.com/" + line.trim();
                 this.clickAudio.play();
 
                 await sleep(this.speed * 10);
@@ -154,4 +166,63 @@ class TranscriptEngine {
     }
 }
 
+//using the audio context (like i did for corn maze)
+//cuz the House in lavinraca this year taught me that 
+//<audio>tags start chewing thru memory if you use too many
+//whoops
+//plus internet says this should be better for rapid clicky clicks
+class KeyboardClickyNoises {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    clickBuffer = null;
+    //https://github.com/joshwcomeau/button-sounds/blob/main/docs/raw-audio-files.md
+    //the git hub lists out that all audio samples start 1 second in, last exactly 200ms and the next starts at the next second mark
+    //start, duration pairs, in ms
+    noiseTimecodes = [
+        [1000, 200],
+        [2000, 200],
+        [3000, 200],
+        [4000, 200],
+        [5000, 200],
+        [6000, 200],
+        [7000, 200],
+        [8000, 200],
+
+
+    ]
+    constructor() {
+        //can't do it locally cuz CORS issue, so annoying
+        //YES i could wire up a node server (or even have vs code play the part)
+        //but damn it i like the way completely vanilla javascript as a file on my computer fEELS
+        fetch('http://farragofiction.com/MallSim/audio/asus-kbd-soft.mp3')
+            .then(res => res.arrayBuffer())
+            .then(data => this.audioCtx.decodeAudioData(data))
+            .then(buffer => { this.clickBuffer = buffer; });
+    }
+
+    //plays a random click
+    click = () => {
+        if (!this.clickBuffer) return;
+
+        //neat, i don't need to just guess if i'm allowed to play audio like with <audio> tags
+        if (this.audioCtx.state === 'suspended') {
+            this.audioCtx.resume();
+        }
+
+        const chosen = pickFrom(this.noiseTimecodes);
+        //stored in ms (its what the github source uses), convert to seconds
+        const start = chosen[0] / 1000
+        const duration = chosen[1] / 1000;
+
+
+        const source = this.audioCtx.createBufferSource();
+        source.buffer = this.clickBuffer;
+
+        //tiny bit of variation maybe
+        source.playbackRate.value = 0.95 + Math.random() * 0.1;
+
+        source.connect(this.audioCtx.destination);
+        source.start(0, start, duration);
+    }
+
+}
 

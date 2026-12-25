@@ -3,7 +3,6 @@
 
 
 const renderWodinsComputer = () => {
-    alert("TODO")
     renderGenericComputer();
 }
 
@@ -52,10 +51,10 @@ function bootupWodinsComputer() {
     body.innerHTML = "";
 
     const script = document.createElement("script");
-    script.src = "scripts/WodinsComputer/transcript.js";
+    script.src = "scripts/WodinsComputer/ZamDOSEngine.js";
     body.append(script);
     script.onload = () => {
-        const te = new TranscriptEngine("Hello, odinsRazor", body);
+        const te = new ZamDOSEngine(`"zoopanio.exe", "shitty-riddles.txt"`, body);
         te.play();
     }
 
@@ -95,12 +94,21 @@ const renderGenericComputer = () => {
 <br><br>
 <div id='wodin-error'></div>
 
+<form id='wodin-logon-form'>
 <div class='login'<label>Enter Password:</label> <input id='wodin-pw'></input></div>
 <Br>
-<button class='login' onClick="bootupWodinsComputer()">Logon</button>
+<button type='submit' class='login' >Logon</button>
+</form>
 
 `;
 
+    const form = document.querySelector("#wodin-logon-form");
+    form.onsubmit = (e) => {
+        e.preventDefault();
+        bootupWodinsComputer();
+
+        return false;
+    }
 
     const style = document.createElement("link");
     style.rel = "stylesheet";
