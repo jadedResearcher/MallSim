@@ -48,6 +48,13 @@ class ZamDOSEngine {
         });
     }
 
+    enter = () => {
+        const value = this.input.value;
+        this.terminal_content.innerHTML += "<br>" + value;
+        console.log("JR NOTE: try to process value as a command, return the result")
+        this.input.value = "";
+    }
+
     init = () => {
         if (!this.parent) {
             return;
@@ -75,8 +82,29 @@ class ZamDOSEngine {
         const scanline = createElementWithIdAndParent("div", crt, undefined, "scanline")
         const lines = createElementWithIdAndParent("div", crt, undefined, "lines")
         const terminal = createElementWithIdAndParent("div", crt, "terminal")
-        const ls = createElementWithIdAndParent("div", terminal, "ls");
+
+        //first is text, then is input section
+        this.terminal_content = createElementWithClassAndParent("div", terminal);
+        this.terminal_content.innerText = this.text;
+        const form = createElementWithClassAndParent("form", terminal);
+
+        this.input = createElementWithIdAndParent("input", form, "terminal-input");
+        this.input.placeholder = "Type commands here..."
+        const button = createElementWithClassAndParent("button", form)
+        button.type = "submit"
+        button.alt = "Yes yes, I know that REAL DOS/Unix oses didn't have submit buttons but..."
+        button.title = "being extra careful to be mobile friendly"
+        button.innerText = "Submit Command"
+        form.onsubmit = (e) => {
+            e.preventDefault();
+            this.enter();
+
+            return false;
+        }
+
         this.parent.append(crt);
+        this.input.focus();
+
     }
 
 
@@ -89,7 +117,7 @@ class ZamDOSEngine {
 
         const lines = linesUnedited.split("\n");
 
-        const terminal = document.querySelector("#terminal");
+        const terminal = this.terminal_content;
         if (!terminal) {
             return;
         }
@@ -212,6 +240,7 @@ class KeyboardClickyNoises {
         //stored in ms (its what the github source uses), convert to seconds
         const start = chosen[0] / 1000
         const duration = chosen[1] / 1000;
+
 
 
         const source = this.audioCtx.createBufferSource();
