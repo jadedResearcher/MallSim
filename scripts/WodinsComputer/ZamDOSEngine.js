@@ -48,11 +48,69 @@ class ZamDOSEngine {
         });
     }
 
+    ls = () => {
+        return "TODO: ls"
+    }
+
+    //if no value, provide generic help, should explain all other commands
+    //wodin customized all this help files
+    help = (value) => {
+        console.log("JR NOTE: value is ", value)
+        if (value.trim() === "") {
+            return `BRO, DID YOU KNOW YOU CAN CUSTOMIZE THE HELP TEXT?
+            <bR>
+            ANYWAYS, FUTURE ME, YOU GET THE DRILL.
+            <BR>
+            ls TO LIST OUT STUFF ON THE COMPUTER
+            <bR>
+            run TO ACTUALLY RUN A COMMAND
+            <bR><bR>
+            RUN zoopanio.exe
+            <br><Br>
+            OR WHATEVER
+            <br><Br>
+            AND HELP YOU CAN TYPE TO GET INFO ON SPECIFIC THINGS
+            <br>
+            help ls
+            <br>
+            AND IF ITS not FUTURE ME
+            <bR><BR>
+            TODD, BRO
+            <bR>
+            I TOLD YOU YOURE NEVER GONNA GET PAST MY SICK RIDDLES
+            <bR>
+            JUST GIVE UP
+
+            `
+        }
+        return "TODO: help"
+
+    }
+
+    run = (value) => {
+        return "TODO: run "
+
+    }
+
     enter = () => {
         const value = this.input.value;
-        this.terminal_content.innerHTML += "<br>" + value;
-        console.log("JR NOTE: try to process value as a command, return the result")
+        this.terminal_content.innerHTML += "<br>$" + value;
         this.input.value = "";
+        let ret = "UNKNOWN COMMAND: " + value;
+        if (value.toUpperCase().startsWith("RUN")) {
+            ret = this.run(value.toLowerCase().replace("run", ""));
+        }
+
+        if (value.toUpperCase().startsWith("HELP")) {
+            ret = this.help(value.toLowerCase().replace("help", ""));
+        }
+
+        if (value.toUpperCase().startsWith("LS")) {
+            ret = this.ls();
+        }
+
+        this.terminal_content.innerHTML += "<br>" + ret;
+
     }
 
     init = () => {
