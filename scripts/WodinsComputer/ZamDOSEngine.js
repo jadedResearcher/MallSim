@@ -49,7 +49,18 @@ class ZamDOSEngine {
     }
 
     ls = () => {
-        return "TODO: ls"
+        const filesRaw = `zoopanio.exe
+        shitty-riddles.txt
+        README.txt
+        cool-jams.mp3`;
+        const files = filesRaw.trim().split("\n");
+        let ret = "<div class='ls-block'>";
+        for (const file of files) {
+            ret += `<span class='ls-item'>${file}</span>`
+        }
+        return ret + "</div>";
+
+
     }
 
     //if no value, provide generic help, should explain all other commands
@@ -154,7 +165,7 @@ class ZamDOSEngine {
 
     enter = () => {
         const value = this.input.value;
-        this.terminal_content.innerHTML += "<br>$" + value;
+        this.terminal_content.innerHTML += "<br><br>$ " + value;
         this.input.value = "";
         let ret = "UNKNOWN COMMAND: " + value;
         if (value.toUpperCase().startsWith("RUN")) {
