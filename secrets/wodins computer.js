@@ -54,8 +54,7 @@ function bootupWodinsComputer() {
     script.src = "scripts/WodinsComputer/ZamDOSEngine.js";
     body.append(script);
     script.onload = () => {
-        const te = new ZamDOSEngine(`"zoopanio.exe", "shitty-riddles.txt"`, body);
-        te.play();
+        const te = new ZamDOSEngine("", body);
     }
 
 

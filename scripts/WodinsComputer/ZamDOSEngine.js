@@ -71,7 +71,7 @@ class ZamDOSEngine {
             return `BRO, DID YOU KNOW YOU CAN CUSTOMIZE THE HELP TEXT?
             <bR>
             ANYWAYS, FUTURE ME, YOU GET THE DRILL.
-            <BR>
+            <BR><br>
             ls TO LIST OUT STUFF ON THE COMPUTER
             <bR>
             run TO ACTUALLY RUN A COMMAND
@@ -80,8 +80,8 @@ class ZamDOSEngine {
             <br><Br>
             OR WHATEVER
             <br><Br>
-            AND HELP YOU CAN TYPE TO GET INFO ON SPECIFIC THINGS
-            <br>
+            AND help YOU CAN TYPE TO GET INFO ON SPECIFIC THINGS
+            <br><br>
             help ls
             <br>
             AND IF ITS not FUTURE ME
@@ -165,6 +165,7 @@ class ZamDOSEngine {
 
     enter = () => {
         const value = this.input.value;
+        console.log("JR NOTE: hit enter with value", value)
         this.terminal_content.innerHTML += "<br><br>$ " + value;
         this.input.value = "";
         let ret = "UNKNOWN COMMAND: " + value;
@@ -181,6 +182,7 @@ class ZamDOSEngine {
         }
 
         this.terminal_content.innerHTML += "<br>" + ret;
+        this.input.scrollIntoView();
 
     }
 
@@ -219,6 +221,7 @@ class ZamDOSEngine {
 
         this.input = createElementWithIdAndParent("input", form, "terminal-input");
         this.input.placeholder = "Type commands here..."
+        this.input.value = "help"
         const button = createElementWithClassAndParent("button", form)
         button.type = "submit"
         button.alt = "Yes yes, I know that REAL DOS/Unix oses didn't have submit buttons but..."
@@ -233,6 +236,7 @@ class ZamDOSEngine {
 
         this.parent.append(crt);
         this.input.focus();
+        this.enter()
 
     }
 
