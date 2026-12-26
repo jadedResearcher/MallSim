@@ -83,7 +83,67 @@ class ZamDOSEngine {
 
             `
         }
-        return "TODO: help"
+        if (value.toLowerCase().includes("ls")) {
+            return `ls STANDS FOR LIKE
+            <BR>
+            LIST
+            <BR>
+            IT LETS YOU SEE EVERYTHING THE COMPUTER HAS WHERE YOU ARE
+            <bR>
+            I DISABLED DIRECTORIES
+            <bR>
+            WHATS THE POINT OF not HAVING EVERYTHING IN A BIG PILE
+            <bR>
+            SO YOU CAN SEE EVERYTHING ON MY MACHINE JUST BY TYPING LS`;
+        }
+
+        if (value.toLowerCase().includes("help")) {
+            return `help IS...THIS
+            <BR>
+            SERIOUSLY
+            <BR>
+            BRO
+            <bR>
+            WHY DO YOU NEED HELP WITH HELP
+            <bR>
+            WERE YOU HOPING IT WAS A SECRET OR SOMETHING
+            <bR>
+            TODD, DO YOU REALLY THINK MY RIDDLES ARE that SHITTY`;
+        }
+
+        if (value.toLowerCase().includes("run")) {
+            return `run RUNS A PROGRAM
+            <BR>
+            BOGGLE VACANTLY AT MY L337 HAX0R POWERS BRO
+            <br><Br>
+            I MADE IT SO IT AUTOMATICALLY FIGURES OUT WHAT PROGRAM TO USE TO RUN SOMETHING
+            <BR>
+            SO TEXT FILES OPEN UP IN THE READER
+            <BR>
+            AUDIO PLAYS IN THE MUSIC PLAYER
+            <BR>GAMES OPEN UP NORMAL STYLE
+            <BR>
+            SO NOW I DON'T GOTTA FIGURE OUT MORE THAN ONE RUN COMMAND
+            <BR>
+            SMART RIGHT`;
+        }
+
+        if (value.toLowerCase().includes("me")) {
+            return `BRO
+            <bR>
+            I CANT actually HELP YOU
+            <BR>
+            IM JUST SOME WORDS I WROTE LIKE
+            <BR>
+            IN 1993
+            <Br>
+            GOING TO COLLEGE SOON BRO
+            <bR>
+            MAYBE I'LL LEARN EVEN MORE L337 HAXOR THINGS
+            <bR>
+            BUT I BET I STILL WONT BE ABLE TO MAKE A PROGRAM THAT CAN HELP YOU LIKE HOWEVER YOU MEANT`;
+        }
+        return "BRO<BR>I HAVE no IDEA WHAT YOU NEED HELP WITH"
 
     }
 
