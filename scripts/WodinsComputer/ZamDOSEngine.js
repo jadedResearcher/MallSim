@@ -29,6 +29,10 @@ class ZamDOSEngine {
     parent;
     form;
     clickyNoises;
+    //files are at very bottom so they can see functions
+
+
+
     constructor(text, parent) {
         this.parent = parent;
         this.text = text;
@@ -48,14 +52,27 @@ class ZamDOSEngine {
         });
     }
 
+    pending = () => {
+        const ele = document.createElement("div");
+        ele.className = "notepad"
+        ele.innerHTML = `hello world, jr hasn't gotten to this <b>yet</b> lulz<Br><Br>
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed facilisis felis a libero elementum, sit amet maximus mi facilisis. Aliquam rhoncus, lectus in egestas laoreet, elit purus laoreet mauris, eget faucibus eros lectus id nulla. Nulla eu dolor et velit pharetra fringilla eu eu tortor. Fusce magna neque, euismod et dictum ac, vulputate eget sapien. Nam mollis justo nibh, ut feugiat urna tempor ut. Nam rhoncus urna sit amet convallis condimentum. Proin vitae finibus est, eu pellentesque enim. Duis tortor tellus, aliquam eget pretium ut, interdum nec nisi. Aliquam erat volutpat. Curabitur metus mi, laoreet et auctor et, pulvinar sit amet velit.
+<Br><Br>
+Morbi varius condimentum ipsum luctus consectetur. Nam eu massa malesuada lorem condimentum interdum. Donec scelerisque eget mauris et sodales. Aliquam varius eros interdum massa sollicitudin, at consequat mi volutpat. Fusce tortor sem, interdum sed nisi eget, blandit suscipit enim. Duis ullamcorper neque et dolor elementum molestie. Duis eu erat non nulla porta aliquam.
+<Br><Br>
+In hac habitasse platea dictumst. Morbi elementum gravida scelerisque. Nulla facilisi. Sed at risus sed dui eleifend tincidunt id a dui. Integer finibus leo et felis consequat, in lobortis dui gravida. Proin venenatis volutpat sem eget convallis. Fusce volutpat nulla sem. In ullamcorper vel orci ac hendrerit.
+<Br><Br>
+Pellentesque at justo hendrerit, vulputate tortor tincidunt, cursus purus. Interdum et malesuada fames ac ante ipsum primis in faucibus. Nunc purus ligula, tincidunt quis commodo quis, maximus ac ex. Vivamus eget justo aliquet, dictum dolor sed, euismod neque. Mauris id sem sapien. Sed nec dui eu tortor mollis interdum euismod vitae ipsum. Nulla eu lorem at turpis porta congue vel lobortis magna. In varius dolor nec metus porta laoreet.
+<Br><Br>
+Vivamus vitae lectus quis purus mollis facilisis. Vivamus vel lacus quis turpis pellentesque vulputate. Sed orci est, varius at lobortis vitae, volutpat ac turpis. Nullam auctor purus eget elit imperdiet porta. Aliquam feugiat dapibus lectus id iaculis. Fusce ut dui ut orci luctus scelerisque in pretium neque. Sed mollis interdum libero, non tempus eros ornare a. Suspendisse varius risus libero, sit amet viverra risus tempus vel. Mauris luctus maximus orci, ac bibendum ex semper sit amet. Ut aliquam laoreet ligula interdum venenatis. Donec commodo, mi nec feugiat sollicitudin, magna mi aliquet augue, non pretium ipsum ex id tortor. Duis molestie ante non velit vulputate, a mollis sapien posuere.`
+        return ele;
+
+    }
+
     ls = () => {
-        const filesRaw = `zoopanio.exe
-        shitty-riddles.txt
-        README.txt
-        cool-jams.mp3`;
-        const files = filesRaw.trim().split("\n");
+        const fileNames = Object.keys(this.files)
         let ret = "<div class='ls-block'>";
-        for (const file of files) {
+        for (const file of fileNames) {
             ret += `<span class='ls-item'>${file}</span>`
         }
         return ret + "</div>";
@@ -159,13 +176,52 @@ class ZamDOSEngine {
     }
 
     run = (value) => {
-        return "TODO: run "
+        const choice = this.files[value.trim()];
+        if (choice) {
+            this.makeNewWindowWithContentEle(choice, value);
+        }
+        return "BRO<BR>ARE YOU SURE THATS A FILE YOU CAN RUN: " + value
 
     }
 
+    closeWindow = () => {
+        this.window.remove();
+    }
+
+    makeNewWindowWithContentEle = (contentEle, title) => {
+        const body = document.querySelector("body")
+        this.window = createElementWithClassAndParent("div", body, "window");
+
+        this.window.focus();
+        const titleSection = createElementWithClassAndParent("div", this.window, "window-title-container");
+        const titleEle = createElementWithClassAndParent("div", titleSection, "window-title");
+        titleEle.innerText = title;
+
+        const closeButton = createElementWithClassAndParent("button", titleSection, "window-button");
+        closeButton.innerText = "X";
+
+        const popupbody = createElementWithClassAndParent("div", this.window, "window-body");
+        popupbody.append(contentEle);
+
+        closeButton.onclick = () => {
+            this.window.remove();
+            //just in case somehow theres multiple
+            document.querySelectorAll(".window").forEach((x) => x.remove());
+        }
+
+    }
+
+    /*
+password for laptop itself (just wodins bday: 04011972 (give hint)
+email
+encrypted folders with images
+encrypted folders with downloaded website backups (including the Twins pirate media site. downloads no longer work but ppls comments are still there)
+a diary with an actually good password
+maybe zoopanio is in there??? like a petscop type game wodin played password riddles could be references to that
+    */
+
     enter = () => {
         const value = this.input.value;
-        console.log("JR NOTE: hit enter with value", value)
         this.terminal_content.innerHTML += "<br><br>$ " + value;
         this.input.value = "";
         let ret = "UNKNOWN COMMAND: " + value;
@@ -241,7 +297,7 @@ class ZamDOSEngine {
     }
 
 
-    play = () => {
+    oneCharacterAtATime = () => {
         this.transcript(this.text);
     }
 
@@ -324,6 +380,15 @@ class ZamDOSEngine {
 
         ele.innerHTML = text.substring(0, start_index + charsTillEnd);
         return start_index + charsTillEnd;
+    }
+
+    files = {
+        "zoopanio.exe": this.pending(),
+        "shitty-riddles.txt": this.pending(),
+        "hello-world.txt": this.pending(),
+        "README.txt": this.pending(),
+        "cool-jams.mp3": this.pending(),
+        "cool_video.mp4": this.pending(),
     }
 }
 
