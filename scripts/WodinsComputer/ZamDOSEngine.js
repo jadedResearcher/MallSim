@@ -177,37 +177,83 @@ Vivamus vitae lectus quis purus mollis facilisis. Vivamus vel lacus quis turpis 
 
     run = (value) => {
         const choice = this.files[value.trim()];
+        this.choice = value;
         if (choice) {
-            this.makeNewWindowWithContentEle(choice, value);
+            const window = this.makeNewWindowWithContentEle(choice);
+            this.renderWindow(window);
+            return "Displaying Window for: " + value;
         }
         return "BRO<BR>ARE YOU SURE THATS A FILE YOU CAN RUN: " + value
 
     }
 
-    closeWindow = () => {
-        this.window.remove();
+
+
+    //if you get the password correct, the contentEle will render
+    //fun fact i've confused myself while writing this and the other window thing
+    //think i changed my mind three times while doing it and now i'm not quite sure what does or does not need to be wrapped in a makeNewWindowWithContentEle
+    //ah well, making mazes is kinda my thing, its fine
+    passwordProtectedFile = (password, contentEle) => {
+        const ele = document.createElement("div");
+        ele.innerHTML = `<form>
+<div class='login'<label>Enter Password:</label> <input class='file-pw'></input></div>
+<Br>
+<button type='submit' class='login' >Submit</button>
+</form>`
+        const form = ele.querySelector("form");
+
+        form.onsubmit = (e) => {
+            const input = ele.querySelector("input")
+
+            e.preventDefault();
+            if (input.value === password) {
+                ele.parentElement.remove();
+                new Audio("http://farragofiction.com/CatalystsBathroomSim/audio_utils/weird_sounds/correct.mp3").play();
+                const window = this.makeNewWindowWithContentEle(contentEle);
+                this.renderWindow(window);
+                const title = window.querySelector(".window-title");
+                title.innerText = this.choice;
+
+            } else {
+                input.value = "";
+                const no = createElementWithClassAndParent("div", form);
+                no.innerText = "WRONG PASSWORD, BRO"
+                new Audio("http://farragofiction.com/CatalystsBathroomSim/audio_utils/weird_sounds/nope.mp3").play();
+            }
+
+            return false;
+        }
+        const ret = this.makeNewWindowWithContentEle(ele, "Password Required To Access File!")
+        return ret;
+    }
+
+    renderWindow = (window) => {
+        const body = document.querySelector("body");
+        body.append(window);
+
     }
 
     makeNewWindowWithContentEle = (contentEle, title) => {
-        const body = document.querySelector("body")
-        this.window = createElementWithClassAndParent("div", body, "window");
+        const window = document.createElement("div");
+        window.className = "window"
 
-        this.window.focus();
-        const titleSection = createElementWithClassAndParent("div", this.window, "window-title-container");
+        window.focus();
+        const titleSection = createElementWithClassAndParent("div", window, "window-title-container");
         const titleEle = createElementWithClassAndParent("div", titleSection, "window-title");
         titleEle.innerText = title;
 
         const closeButton = createElementWithClassAndParent("button", titleSection, "window-button");
         closeButton.innerText = "X";
 
-        const popupbody = createElementWithClassAndParent("div", this.window, "window-body");
+        const popupbody = createElementWithClassAndParent("div", window, "window-body");
         popupbody.append(contentEle);
 
         closeButton.onclick = () => {
-            this.window.remove();
+            window.remove();
             //just in case somehow theres multiple
             document.querySelectorAll(".window").forEach((x) => x.remove());
         }
+        return window;
 
     }
 
@@ -226,7 +272,7 @@ maybe zoopanio is in there??? like a petscop type game wodin played password rid
         this.input.value = "";
         let ret = "UNKNOWN COMMAND: " + value;
         if (value.toUpperCase().startsWith("RUN")) {
-            ret = this.run(value.toLowerCase().replace("run", ""));
+            ret = this.run(value.replace(/run/gi, ""));
         }
 
         if (value.toUpperCase().startsWith("HELP")) {
@@ -384,11 +430,11 @@ maybe zoopanio is in there??? like a petscop type game wodin played password rid
 
     files = {
         "zoopanio.exe": this.pending(),
-        "shitty-riddles.txt": this.pending(),
+        "shitty-riddles.txt": this.passwordProtectedFile("test", this.pending()),
         "hello-world.txt": this.pending(),
         "README.txt": this.pending(),
-        "cool-jams.mp3": this.pending(),
-        "cool_video.mp4": this.pending(),
+        "cool-jams.mp3": this.passwordProtectedFile("test", this.pending()),
+        "cool_video.mp4": this.passwordProtectedFile("test", this.pending()),
     }
 }
 
