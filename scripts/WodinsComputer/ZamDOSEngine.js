@@ -52,6 +52,13 @@ class ZamDOSEngine {
         });
     }
 
+    renderImage = (src) => {
+        const ele = document.createElement("div");
+        ele.className = "photo"
+        ele.innerHTML = `<img src ='${src}'>`;
+        return ele;
+    }
+
     pending = () => {
         const ele = document.createElement("div");
         ele.className = "notepad"
@@ -179,7 +186,7 @@ Vivamus vitae lectus quis purus mollis facilisis. Vivamus vel lacus quis turpis 
         const choice = this.files[value.trim()];
         this.choice = value;
         if (choice) {
-            const window = this.makeNewWindowWithContentEle(choice);
+            const window = this.makeNewWindowWithContentEle(choice, value);
             this.renderWindow(window);
             return "Displaying Window for: " + value;
         }
@@ -430,6 +437,7 @@ maybe zoopanio is in there??? like a petscop type game wodin played password rid
 
     files = {
         "zoopanio.exe": this.pending(),
+        "bts.jpg": this.renderImage("scripts/WodinsComputer/behind_the_scenes.png"),
         "shitty-riddles.txt": this.passwordProtectedFile("test", this.pending()),
         "hello-world.txt": this.pending(),
         "README.txt": this.pending(),
