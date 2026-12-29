@@ -1,5 +1,12 @@
 
+//needs zoopanio to work
+/*
 
+    const script = document.createElement("script");
+    script.src = "scripts/WodinsComputer/Zoopanions.js";
+    const body = document.querySelector("body")
+    body.append(script);
+*/
 const defaultSpeed = 66;
 
 const createElementWithIdAndParent = (eleName, parent, id, className) => {
@@ -34,6 +41,7 @@ class ZamDOSEngine {
 
 
     constructor(text, parent) {
+
         this.parent = parent;
         this.text = text;
         this.init();
@@ -50,6 +58,15 @@ class ZamDOSEngine {
 
             this.clickyNoises.click();
         });
+    }
+
+    renderZoopanio = (src) => {
+        const ele = document.createElement("div");
+        ele.className = "zoopanio"
+        const zoo = new ZoopanionsGame();
+        zoo.render(ele);
+
+        return ele;
     }
 
     renderImage = (src) => {
@@ -233,6 +250,8 @@ Vivamus vitae lectus quis purus mollis facilisis. Vivamus vel lacus quis turpis 
         const ret = this.makeNewWindowWithContentEle(ele, "Password Required To Access File!")
         return ret;
     }
+
+
 
     renderWindow = (window) => {
         const body = document.querySelector("body");
@@ -436,7 +455,7 @@ maybe zoopanio is in there??? like a petscop type game wodin played password rid
     }
 
     files = {
-        "zoopanio.exe": this.pending(),
+        "zoopanio.exe": this.renderZoopanio(),
         "bts.jpg": this.renderImage("scripts/WodinsComputer/behind_the_scenes.png"),
         "shitty-riddles.txt": this.passwordProtectedFile("test", this.pending()),
         "hello-world.txt": this.pending(),

@@ -1,0 +1,156 @@
+/*
+Zoopanions
+Zoopanion
+Zoopanio
+Zampanio
+
+it all makes sense
+
+*/
+class ZoopanionsGame {
+    //each zoopanion in this array is in your Inventory (and can die in there but not breed)
+    zoopanions = [];
+    startedPlayingTimeCode;
+    container;
+    lastPlayedTimeCode; //uses this to figure out what happened while you were gone
+    constructor() {
+
+    }
+    //rabbit hole when render to body, wodins computer will render to internal window
+    render = (ele) => {
+        this.container = createElementWithClassAndParent("div", ele, "zoopanio");
+        this.renderHub();
+
+    }
+
+    //stylzed map of your zoo that lets you click on enclosures (to breed zoopanions or to unlock the enclosure), the office or the adoption center
+    renderHub = () => {
+        this.container.innerHTML = "";
+        /*
+        this.renderOffice();
+        this.renderEnclosure();
+        this.renderAdoptionCenter();
+        */
+        //placeholder
+        const office = createElementWithClassAndParent("a", this.container);
+        office.innerText = "Office";
+        office.onclick = () => this.renderOffice();
+        const adoption = createElementWithClassAndParent("a", this.container);
+        adoption.innerText = "Adoption";
+        adoption.onclick = () => this.renderAdoptionCenter();
+        const enclosure1 = createElementWithClassAndParent("a", this.container);
+        enclosure1.innerText = "enclosure1";
+        enclosure1.onclick = () => this.renderEnclosure();
+        const enclosure2 = createElementWithClassAndParent("a", this.container);
+        enclosure2.innerText = "enclosure2";
+        enclosure2.onclick = () => this.renderEnclosure();
+        const enclosure3 = createElementWithClassAndParent("a", this.container);
+        enclosure3.innerText = "enclosure3";
+        enclosure3.onclick = () => this.renderEnclosure();
+        const enclosure4 = createElementWithClassAndParent("a", this.container);
+        enclosure4.innerText = "enclosure4";
+        enclosure4.onclick = () => this.renderEnclosure();
+
+    }
+
+    //renders each zoopanion like wigglersim, little file cards for each, no animations, thats only for enclosures
+    renderOffice = () => {
+        this.container.innerHTML = "";
+        this.container.innerText = "OFFICE TODO"
+    }
+
+    renderEnclosure = () => {
+        this.container.innerHTML = "";
+        this.container.innerText = "enclosure TODO"
+    }
+
+    renderAdoptionCenter = () => {
+        this.container.innerHTML = "";
+        this.container.innerText = "ADOPTION TODO"
+    }
+
+    checkTime = () => {
+        console.log("JR NOTE: todo")
+    }
+}
+
+//a little creature to be your friend, not a pet, a zoo panion
+class Zoopanion {
+    name = "Default"
+    //two images, identically named, in Frame1 and Frame2 folders
+    imageName = "";
+    ageSinceHatched = 0;
+
+    //"going to the Labyrinth" is the child friendly euphamism for death
+    lifespanInMinutes = 24 * 60 * 7; //a week by default
+    parent1 = undefined;
+    parent2 = undefined;
+    numberChildren = 0;
+    label = "Generic" //flesh, lonely, corruption, etc
+    //each rule is a function that checks game state (time, other Zoopanion, enclosure details, etc ) and returns odds of breeding
+    rules = []
+    description = "Likes to run a lot."
+    constructor() {
+
+    }
+
+    getImageArray = () => {
+        [this.imagePath1(), this.imagePath2()]
+    }
+
+    imagePath1 = () => {
+        return `scripts/WodinsComputer/Zoopanions/Frame1/${this.imageName}`;
+    }
+
+    imagePath2 = () => {
+        return `scripts/WodinsComputer/Zoopanions/Frame2/${this.imageName}`;
+    }
+}
+/*
+
+ WODIN'S COMPUTER WILL CALL ZOOPANIO BUT ALSO WANT IT TO BE STANDALONE FOR TESTING
+
+ ZOOPANIO SHOULD HAVE SEVERAL CORE FEATURES
+
+ style it like old 90s game, 'main menu' looks like a map of a zoo
+
+ adoption center lets you get new animal eggs (each animal type has its own egg but can also have eggs with two types, can be either type of egg)
+
+ you can go to the Office to check your Animal Inventory (wigglersim style list of animals and stats etc)
+
+ you can click an Enclosure (and unlock more over time) to put up to two animals in there to see if they breed you new eggs
+
+ a Zoopanio creature has rules horror for breeding.
+
+zoopanio should have rules horror breeding 
+
+and the rules combine like coinsim in children
+animal 1
+hates even numbers (wont breed on even days or hours)
+do not look after the middle (if you look when its pm your time, it dies)
+loves easily (twice as likely to breed)
+
+animal two 
+hates odd numbers
+do not look before the middle
+hates easily
+
+
+might end up with a child that never breeds  or you can never look at
+
+or one thats super easy to breed
+
+
+ wigglersim style list of current animals (click an animal to check its rules)
+if you want them to breed, place in "enclosure" together, (diorama or crunched photo bg)  simple animations (that  can be weird)
+real time (eggs hatching, animals "leaving for the maze", etc)
+you get paid once every 12 hours based on your current animal inventory
+use money to buy new animals, buy upgrades (how many animals you can have at once) or buy new enclosures.
+
+only two animals per enclosure. can take them out whenever but it might take days to breed
+
+pulsing icon on enclosure button if an egg arrived, have to click it on enclosure to collect
+
+if an animal is ready to leave for the maze it automatically leaves its enclosure. all you can do is "wave goodbye", nothing else
+
+ */

@@ -58,6 +58,11 @@ function bootupWodinsComputer() {
     }
 
 
+    const script2 = document.createElement("script");
+    script2.src = "scripts/WodinsComputer/Zoopanions.js";
+    body.append(script2);
+
+
 
 
 }

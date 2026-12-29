@@ -1,0 +1,1 @@
+each zoopanion has two frames of animation, name them identically and place them in different folders

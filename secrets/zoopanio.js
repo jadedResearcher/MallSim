@@ -58,7 +58,16 @@ if an animal is ready to leave for the maze it automatically leaves its enclosur
     
     `
 
-    resultsEle.innerHTML = src.split("\n").join("<br>");
+    const script = document.createElement("script");
+    script.src = "scripts/WodinsComputer/Zoopanions.js";
+    const body = document.querySelector("body")
+    body.append(script);
+    script.onload = () => {
+        const zoo = new ZoopanionsGame();
+        body.innerHTML = ``;
+        zoo.render(body);
+
+    }
 
 
 })()

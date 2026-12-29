@@ -197,6 +197,13 @@ button {
 
 }
 
+.zoopanio {
+  width: 100vw;
+  height: 90vh;
+  overflow: auto;
+
+}
+
 .window-body {
   color: #1f3f87;
   background-color: #f8fafa;
