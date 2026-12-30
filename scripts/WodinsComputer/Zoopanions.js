@@ -25,6 +25,24 @@ class ZoopanionsGame {
     render = (ele) => {
         this.container = createElementWithClassAndParent("div", ele, "zoopanio");
         this.renderTitleScreen();
+        //lets it turn its audio off and clean anything else up needed on window close
+        let actuallyRendering = this.container.isConnected;
+        const observer = new MutationObserver(() => {
+            console.log("JR NOTE: observation")
+            if (this.container.isConnected) {
+                actuallyRendering = true;
+            } else if (actuallyRendering && !this.container.isConnected) {
+                this.cleanup();
+                observer.disconnect(); // Stop observing once removed
+            }
+        });
+
+        observer.observe(document.body, { childList: true });
+
+    }
+
+    cleanup = () => {
+        this.bgMusic.pause();
     }
 
     renderTitleScreen = () => {
