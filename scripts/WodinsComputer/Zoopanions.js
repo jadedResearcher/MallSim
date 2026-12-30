@@ -7,9 +7,14 @@ Zampanio
 it all makes sense
 
 */
+//IC has music here and lets me use it: https://orionsascendant.newgrounds.com/audio, rate them!
 class ZoopanionsGame {
     //each zoopanion in this array is in your Inventory (and can die in there but not breed)
     zoopanions = [];
+    //thanks ic
+    bgMusic = new Audio("http://farragofiction.com/CatalystsBathroomSim/audio_utils/ICmusic/1342170_Yet-Deeper.mp3");
+    titleSong = "http://farragofiction.com/CatalystsBathroomSim/audio_utils/ICmusic/1342170_Yet-Deeper.mp3";
+    enclosureSong = "http://farragofiction.com/CatalystsBathroomSim/audio_utils/ICmusic/1341076_Track1---Sneaking.mp3";
     startedPlayingTimeCode;
     container;
     lastPlayedTimeCode; //uses this to figure out what happened while you were gone
@@ -19,12 +24,27 @@ class ZoopanionsGame {
     //rabbit hole when render to body, wodins computer will render to internal window
     render = (ele) => {
         this.container = createElementWithClassAndParent("div", ele, "zoopanio");
-        this.renderHub();
+        this.renderTitleScreen();
+    }
+
+    renderTitleScreen = () => {
+        const button = createElementWithClassAndParent("button", this.container);
+        button.innerText = "ZOOPANIONS";
+        button.onclick = () => {
+            this.renderHub();
+        }
+    }
+
+    playSong = (src) => {
+        this.bgMusic.src = src;
+        this.bgMusic.play();
 
     }
 
     //stylzed map of your zoo that lets you click on enclosures (to breed zoopanions or to unlock the enclosure), the office or the adoption center
     renderHub = () => {
+
+        this.playSong(this.titleSong);
         this.container.innerHTML = "";
         /*
         this.renderOffice();
@@ -74,9 +94,40 @@ class ZoopanionsGame {
     }
 }
 
+/*
+jadedResearcher — 8:51 AM
+can make zoopanions in layers 
+hunt is eye shine
+eye is nidhogh style
+flesh covers up the eyes with weird mounds
+etc
+jadedResearcher — 9:05 AM
+the rules a zoopanion has depends on their type
+hunt aligned might eat their enclosure mates and take on one or more of their rules, for example
+corruption gives their enclosure mates a random one of their rules
+eye lets you see extra stuff for anyone else in the enclosure
+whats important is don't code a type till i have a handful of art assets for them
+(can take different angle shots to count as different creatures too)
+jadedResearcher — 9:16 AM
+hunt is easy tho so lets wire that up
+as our default zoopanion
+hmmm
+class based i guess
+*/
+
+const randomZoopanion = () => {
+    //for now only hunt exists
+    const types = [new HuntingZoopanion()];
+    const zoopanion = pickFrom(types)();
+    zoopanion.randomize();
+    return zoopanion;
+}
+
 //a little creature to be your friend, not a pet, a zoo panion
 class Zoopanion {
     name = "Default"
+    type = TWISTING; //some zampanio type key for getting procedural data
+    subtype = HUNTING; //parents contribute to subtype directly (could match regular type), but 
     //two images, identically named, in Frame1 and Frame2 folders
     imageName = "";
     ageSinceHatched = 0;
@@ -90,8 +141,33 @@ class Zoopanion {
     //each rule is a function that checks game state (time, other Zoopanion, enclosure details, etc ) and returns odds of breeding
     rules = []
     description = "Likes to run a lot."
-    constructor() {
+    //noon and midnight, fridays (as a kid, Wodin would drop EVERYTHING to play Zoopanions on fridays to see all the special content, its why he refused to work fridays at the convinience store, or go to class on fridays. Its why Wanda shuts everything down on fridays)
+    specialDescription = "Is looking at you."
 
+    constructor(type, subtype, jsonData) {
+        this.type = type;
+        this.subtype = subtype;
+        if (jsonData) {
+            this.init(jsonData);
+        } else {
+            this.randomize();
+        }
+    }
+
+    //grab all keys from json and put into self blindly
+    //im sure its fiiiiiine
+    //whats the worst that can happen
+    //i say
+    //knowing that wastes are ABSOLUTELY going to be hacking their save data
+    //ah well, hoepfully they don't break anything
+    init(jsonData) {
+        for (const [key, value] of Object.entries(jsonData)) {
+            this[key] = value;
+        }
+    }
+
+    randomize() {
+        //does nothing by default.
     }
 
     getImageArray = () => {
@@ -106,6 +182,10 @@ class Zoopanion {
         return `scripts/WodinsComputer/Zoopanions/Frame2/${this.imageName}`;
     }
 }
+
+
+
+
 /*
 
  WODIN'S COMPUTER WILL CALL ZOOPANIO BUT ALSO WANT IT TO BE STANDALONE FOR TESTING

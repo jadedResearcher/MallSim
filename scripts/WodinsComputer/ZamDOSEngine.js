@@ -69,6 +69,13 @@ class ZamDOSEngine {
         return ele;
     }
 
+    renderHTML = (ramble) => {
+        const ele = document.createElement("div");
+        ele.className = "html-window"
+        ele.innerHTML = `${ramble}`;
+        return ele;
+    }
+
     renderImage = (src) => {
         const ele = document.createElement("div");
         ele.className = "photo"
@@ -203,8 +210,8 @@ Vivamus vitae lectus quis purus mollis facilisis. Vivamus vel lacus quis turpis 
         const choice = this.files[value.trim()];
         this.choice = value;
         if (choice) {
-            const window = this.makeNewWindowWithContentEle(choice, value);
-            this.renderWindow(window);
+            //whether password protected or not, choice should be an already created dom element that is not yet attached to the actual document object model
+            this.renderWindow(choice);
             return "Displaying Window for: " + value;
         }
         return "BRO<BR>ARE YOU SURE THATS A FILE YOU CAN RUN: " + value
@@ -212,15 +219,23 @@ Vivamus vitae lectus quis purus mollis facilisis. Vivamus vel lacus quis turpis 
     }
 
 
+    unlockedFile = (contentEle) => {
+        const window = this.makeNewWindowWithContentEle(contentEle);
+        const title = window.querySelector(".window-title");
+        title.innerText = this.choice;
+        return window;
+    }
+
 
     //if you get the password correct, the contentEle will render
     //fun fact i've confused myself while writing this and the other window thing
     //think i changed my mind three times while doing it and now i'm not quite sure what does or does not need to be wrapped in a makeNewWindowWithContentEle
     //ah well, making mazes is kinda my thing, its fine
-    passwordProtectedFile = (password, contentEle) => {
+    passwordProtectedFile = (password, hint, contentEle) => {
         const ele = document.createElement("div");
+        ele.className = "passwordWindow"
         ele.innerHTML = `<form>
-<div class='login'<label>Enter Password:</label> <input class='file-pw'></input></div>
+<div class='login'<div>HINT: ${hint}</div><br><Br><label>Enter Password:</label> <Br><input class='file-pw'></input></div>
 <Br>
 <button type='submit' class='login' >Submit</button>
 </form>`
@@ -255,6 +270,8 @@ Vivamus vitae lectus quis purus mollis facilisis. Vivamus vel lacus quis turpis 
 
     renderWindow = (window) => {
         const body = document.querySelector("body");
+        const title = window.querySelector(".window-title");
+        title.innerText = this.choice;
         body.append(window);
 
     }
@@ -454,16 +471,61 @@ maybe zoopanio is in there??? like a petscop type game wodin played password rid
         return start_index + charsTillEnd;
     }
 
+
     files = {
-        "zoopanio.exe": this.renderZoopanio(),
-        "bts.jpg": this.renderImage("scripts/WodinsComputer/behind_the_scenes.png"),
-        "shitty-riddles.txt": this.passwordProtectedFile("test", this.pending()),
-        "hello-world.txt": this.pending(),
-        "README.txt": this.pending(),
-        "cool-jams.mp3": this.passwordProtectedFile("test", this.pending()),
-        "cool_video.mp4": this.passwordProtectedFile("test", this.pending()),
+        "zoopanio.exe": this.unlockedFile(this.renderZoopanio()),
+        "bts.jpg": this.unlockedFile(this.renderImage("scripts/WodinsComputer/behind_the_scenes.png")),
+        "what-is-zampanio.html": this.passwordProtectedFile("shambling horror", "A you that is not you.", this.renderHTML(whatIsZampanio)),
+        "shitty-riddles.txt": this.passwordProtectedFile("test", "test", this.pending()),
+        "hello-world.txt": this.unlockedFile(this.pending()),
+        "README.txt": this.unlockedFile(this.pending()),
+        "cool-jams.mp3": this.passwordProtectedFile("test", "test", this.pending()),
+        "cool_video.mp4": this.passwordProtectedFile("test", "test", this.pending()),
     }
 }
+
+
+
+const whatIsZampanio = `BRO
+<bR><bR>
+I SAW THIS PIC ON A FORUM THE OTHER DAY.
+<BR><bR>
+LIKE A FAKE AD THING?
+<img src ='scripts/WodinsComputer/BRO_IJUSTSAWTHISAD_WHATS____ZAMPANIO_ISITRELATEDTO_ZOOPANIONS.png'>
+<BR><bR>
+AND I WAS ALL 'WHAT IS ZAMPANIO BRO'
+<bR><bR>
+AND THEN I REMEMBERED THAT OLD KINDA SCARY GAME TODD GOT ME WHEN WE WERE KIDS
+<BR><bR>
+ZOOPANIONS!
+<bR><BR>
+PROBABLY NOT RELATED?
+<bR><bR>
+BUT BRO
+<bR><bR>
+YOU KNOW I HAD TO BUST OUT MY L337 INTERNET SEARCHING SKILLZ TO CHECK IT OUT
+<bR><bR>
+TURNS OUT IT MIGHT BE
+<BR><bR>
+DROP THE N TO GET ZOOPANIO
+<BR><bR>
+DROP THE ANIMAL REFERENCE TO MAKE IT A LITTLE HARDER TO TELL THEY'RE TOTALLY STEALING THE NAME
+<BR><bR>
+NOT SURE WHAT A 'ZAM' IS
+<bR><bR>
+BUT STILL
+<bR><bR>
+APPARENTLY THERES WHOLE FLAMEWARS ON THE INTERWEBS ABOUT WHETHER OR NOT ZAMPANIO IS REAL OR NOT
+<BR><bR>
+AND IF IT is REAL
+<bR><bR>
+IF ITS A REFERENCE TO ZOOPANIONS OR IF ZOOPANIONS WAS A REFERENCE TO IT
+<BR><BR>
+REALLY FUN STUFF
+<bR><bR>
+MIGHT NEED TO DIVE MORE INTO THIS RABBIT HOLE, LULZ
+
+`;
 
 //using the audio context (like i did for corn maze)
 //cuz the House in lavinraca this year taught me that 

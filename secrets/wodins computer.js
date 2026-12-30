@@ -50,19 +50,19 @@ function bootupWodinsComputer() {
 
     body.innerHTML = "";
 
-    const script = document.createElement("script");
-    script.src = "scripts/WodinsComputer/ZamDOSEngine.js";
-    body.append(script);
-    script.onload = () => {
-        const te = new ZamDOSEngine("", body);
-    }
+    //assume data.js and utils.js are already on the page (will be for rabbithole), but if they aren't, add here
+    const scripts = ['scripts/WodinsComputer/ZamDOSEngine.js', 'scripts/WodinsComputer/Zoopanions.js'];
 
+    Promise.all(scripts.map(addJavascriptToPageAsPromise))
+        .then(() => {
+            console.log('JR NOTE: did it work?');
+            // Run your dependent code here
+            const te = new ZamDOSEngine("", body);
 
-    const script2 = document.createElement("script");
-    script2.src = "scripts/WodinsComputer/Zoopanions.js";
-    body.append(script2);
-
-
+        })
+        .catch((err) => {
+            console.error('JR NOTE: :( is some js missing?', err);
+        });
 
 
 }

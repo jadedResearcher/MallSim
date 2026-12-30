@@ -45,6 +45,17 @@ const calculatePerformanceInMilliSeconds = (startTime, endTime) => {
   return (endTime - startTime);
 }
 
+//can consume this with a Promise.all like at work
+const addJavascriptToPageAsPromise = (fullPath) => {
+  return new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = fullPath;
+    script.onload = resolve;
+    script.onerror = reject;
+    document.head.appendChild(script);
+  });
+}
+
 
 
 /*
