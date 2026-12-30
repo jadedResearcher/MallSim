@@ -144,9 +144,9 @@ const randomZoopanion = () => {
 //a little creature to be your friend, not a pet, a zoo panion
 class Zoopanion {
     name = "Default"
-    type = TWISTING; //some zampanio type key for getting procedural data
-    subtype = HUNTING; //parents contribute to subtype directly (could match regular type), but 
-    //two images, identically named, in Frame1 and Frame2 folders
+    theme = TWISTING; //some zampanio type key for getting procedural data
+    subtheme = HUNTING; //parents contribute to subtype directly (could match regular type), but 
+    //two images, identically named, in Regular and Sppoky folders
     imageName = "";
     ageSinceHatched = 0;
 
@@ -155,16 +155,16 @@ class Zoopanion {
     parent1 = undefined;
     parent2 = undefined;
     numberChildren = 0;
-    label = "Generic" //flesh, lonely, corruption, etc
+
     //each rule is a function that checks game state (time, other Zoopanion, enclosure details, etc ) and returns odds of breeding
     rules = []
     description = "Likes to run a lot."
     //noon and midnight, fridays (as a kid, Wodin would drop EVERYTHING to play Zoopanions on fridays to see all the special content, its why he refused to work fridays at the convinience store, or go to class on fridays. Its why Wanda shuts everything down on fridays)
     specialDescription = "Is looking at you."
 
-    constructor(type, subtype, jsonData) {
-        this.type = type;
-        this.subtype = subtype;
+    constructor(theme, subtheme, jsonData) {
+        this.theme = theme;
+        this.subtheme = subtheme;
         if (jsonData) {
             this.init(jsonData);
         } else {
@@ -186,6 +186,16 @@ class Zoopanion {
 
     randomize() {
         //does nothing by default.
+        //titles_raw
+        //baby_first_names
+        //baby_last_names
+        //theme person words
+        //regular first/last names
+        this.name = "Captain Default"//eventually grab theme or subtheme person word and first or last name. Captain Stanfield etc.
+        this.description = "[PERSON] Default description."
+        this.specialDescription = "[PERSON] spooky description."
+        this.lifespanInMinutes = 10000; //TODO grab some of the multipliers or whatever from themes to figure this out
+        this.imageName = "test"; //identically named, one in regular, one in spooky
     }
 
     getImageArray = () => {
