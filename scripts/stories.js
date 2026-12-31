@@ -1766,6 +1766,55 @@ God I hate her so much.
 <br><br><br><br>
 -V`;
 
+const bonus_vik3 = `I've made some additional research into the entity known as LeeHunter, with Ria's blessing. 
+<Br><Br>
+The theory is as follows:
+<Br><Br>
+Point A: LeeHunter is considered to be of one mind. They consider themselves to operate like this as well. They can add people to this hivemind through their music, at which point they become part of their band. Once someone is part of their band, their thoughts, memories and personality become integrated into LeeHunter. 
+<Br><Br>
+Point B: As a comparison, Yongki and the Captain are two people. Simultaneously, they share one body. While under the effect of [REDACTED], it can be applied to one of them; the Captain is aware of what is being removed but can't say it, whereas Yongki does not remember it at all (not that this is stunning information). This universe's laws appear to be very particular about what constitutes as a 'person'.
+<Br><Br>
+Thesis: Removing a memory off of someone in the hivemind will remove all memories of the event for everyone involved, as they are considered 'one person'. Because they are simultaneously everyone and no one, removing someone from the hivemind in a future timeline will alter this effect.
+<Br><Br>
+The results are fascinating. I will evaluate them in a numbered list.
+<Br><Br>
+Test 1: Removed a memory of a stray cultist Leehunter was interested in indoctrinating into their hivemind.
+<Br><Br>
+Result 1: LeeHunter immediately forgot about this person. They remained unaltered and proceeded to find another cultist soon after. Cultist remained highly stressed for the rest of the timeline as they essentially stopped existing. I disposed of them myself, and this redaction was lifted in the following timeline.
+<Br><Br>
+Test 2: Removed a memory of a cultist as they were listening to LeeHunter's tune.
+<Br><Br>
+Result 2: LeeHunter forgot about the cultist, though appeared highly disoriented after. Brought up several times how they felt they were 'missing something' without clear explanation. Cultist was disposed of, and this redaction was lifted.
+<Br><Br>
+As a sidenote, it is at this point that Ria (or R5) notices my impromptu research, seeing as she is their self appointed 'conductor'. I may or may not have forgotten to write down that she did not give me her consent from the beginning. She confronts me, and after explaining the conditions of my investigation, she deigns me fit with tacit approval. I reassure her I don't have intentions to harm LeeHunter and she suggests some theories to test out, which I take one into consideration.
+<Br><Br>
+Test 3: Removed a memory of two cultists that had been merged into LeeHunter's orchestra, leaving one intact.
+<Br><Br>
+Result 3: LeeHunter and their additional member reported that same feeling of absence as before, but they were unable to place what. Most habits borrowed from the cultusts were erased, aside from some physical ticks (eating of nails). The remaining two cultists continued to behave as if part of the hivemind, despite no longer being seen as part of it. The redacted acted unaware of what had happened to them, though they showed signs of stress at the lack of response from the greater hivemind. This stress leaked into LeeHunter, who would grow agitated for seemingly no reason. The loop was aborted early and the redaction lifted.
+<Br><Br>
+This one was interesting, to say the least. Members of the hivemind act as part of the hivemind, even if they as individuals are no longer part of it. To this end, results are promising at showing that this is an abnormal compulsion imposed upon those affected by the anomaly: the need to act as one. Furthermore, baser emotional reactions are felt by all, even if the individual producing them no longer exists.
+<Br><Br>
+Under this theory, I had considered disposing of one of the bodies. The possibility of inflicting [REDACTED] on someone that might remember it, though is... less than ideal, seeing how perturbed they were after experiencing only half of it. I chose to remove test subjects altogether from the operation from that point onward.
+<Br><Br>
+I felt emboldened to make one final change. It remains unredacted now due to needing to write it down on paper, even if I am facing the consequences for it now. Such is how it tends to go with research.
+<Br><Br>
+Test 4: Removed the memory that LeeHunter were a hivemind.
+<Br><Br>
+The others have not been happy that I did this with no prior notice. Fuck them, frankly. This one was monumental.
+<Br><Br>
+Result 4: Lee and Hunter stopped seeing themselves as part of a hivemind. Behaviors persisted, such as grouping or recruiting, but they were inexplicable by either of them. Each showed initially independent personalities, though they still found a way to endlessly bicker with each other. They would desperately seek the other's approval, and if not that, at least their attention. Similarly, they would be affected by each other's emotional disregulation, which would cause them to, of course, fight about it. Their memories, however, remain fuzzy. Both of them would often recite identical sets of memories, or recount situations that may have happened to the other part of the pair.
+<Br><Br>
+Shared ticks between them remained, but the takeaway is the following: the propensity to seeing themselves as one person is a fabrication of their own minds. This further explains Ria's initial findings, as it explains why they are able to form individual answers. A plausible theory is that this need to act as one person is a way to lower the cognitive weight asked by the anomaly who has taken them over, much in the same way some others' behaviors have changed due to it.
+<Br><Br>
+I would have liked to learn more. The Timeline was aborted very, very abruptly, by Ria finding parts of my body that I did not think were possible to burn. Whatever this entity has done to me has made me very resistant, but there are a lot of things you can kill with fire if you do it for long enough. 
+<Br><Br>
+We have hashed it out since then. Inexplicably, K has taken it in good stride. I refuse to wonder why they're okay with it, and I will leave the religious propensities to other 'employees'.  She has been a rare ally, despite everything else that has transpired. Maybe she is just hoping to get further dirt on them.
+<Br><Br>
+This should pass eventually, as all these events do. I do not feel a need to obscure these indefinitely. I consider this chapter closed, and hopefully these will be of use at a later date.
+
+
+`;
+
 const bonus_cultist = `I wanted to write down some of the monsters we've seen here, so no one gets freaked out. Better to be safe than anxious!!
 <br><br>
 <b>Mannequins:</b> These things show up if you're not doing enough shopping. They can be made of wood, or plastic, or ceramic, or all that stuff. They don't look like they do a lot, except be creepy? Still I wouldn't be getting close to them. You don't want to be the first person that has SOMETHING happen to them, right?
@@ -3019,7 +3068,8 @@ const ordered_stories = [
     new Story("Vik's Memo by IC", bonus_vik2),
 
     new Story("Cultist Notes by IC", bonus_cultist),
-    new Story("Cultist Letter by IC", bonus_cultist2)
+    new Story("Cultist Letter by IC", bonus_cultist2),
+    new Story("Report on LeeHunter by IC", bonus_vik3)
 
 ]
 

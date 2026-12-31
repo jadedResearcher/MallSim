@@ -15,6 +15,7 @@ class ZoopanionsGame {
     bgMusic = new Audio("http://farragofiction.com/CatalystsBathroomSim/audio_utils/ICmusic/1342170_Yet-Deeper.mp3");
     titleSong = "http://farragofiction.com/CatalystsBathroomSim/audio_utils/ICmusic/1342170_Yet-Deeper.mp3";
     enclosureSong = "http://farragofiction.com/CatalystsBathroomSim/audio_utils/ICmusic/1341076_Track1---Sneaking.mp3";
+    ominousDrone = ""; //for fridays and midnights
     startedPlayingTimeCode;
     container;
     lastPlayedTimeCode; //uses this to figure out what happened while you were gone
@@ -131,21 +132,29 @@ hunt is easy tho so lets wire that up
 as our default zoopanion
 hmmm
 class based i guess
+~~~
+(future jr immediately made it not class based, or type based, lol, no plan survives contact with me)
 */
 
+//todo add numberss station mp3 file
 const randomZoopanion = () => {
     //for now only hunt exists
-    const types = [new HuntingZoopanion()];
+    const types = [];
+    //constructor(species_name, imageName, speciesDescription, theme, subtheme, jsonData) {
+
+    types.push(new Zoopanion("Perfect Victim", "gutssheep", "The Perfect Victim smiles gently as you tear into its flesh and the juicy organs within spills out. The Perfect Victim does not blame you, or cry or do anything other than placidly allow you to do what you want, all while remaining beautiful.  Could this be a metaphor for something?", FLESH, HUNTING))
     const zoopanion = pickFrom(types)();
+    //set name, set personal description etc
     zoopanion.randomize();
     return zoopanion;
 }
 
 
-//a little creature to be your friend, not a pet, a zoo panion
+//a little creature to be your friend, not a pet, a zoo companion
 class Zoopanion {
     img_path = "scripts/WodinsComputer/Zoopanions/Regular";
-    name = "Default"
+    personal_name = "Default"
+    species_name = "Default Species"
     theme = TWISTING; //some zampanio type key for getting procedural data
     subtheme = HUNTING; //parents contribute to subtype directly (could match regular type), but 
     //two images, identically named, one png, one gif (for midnight/friday)
@@ -160,12 +169,17 @@ class Zoopanion {
 
     //each rule is a function that checks game state (time, other Zoopanion, enclosure details, etc ) and returns odds of breeding
     rules = []
+    speciesDescription = "Is a Zoopanion.";
     description = "Likes to run a lot."
     //noon and midnight, fridays (as a kid, Wodin would drop EVERYTHING to play Zoopanions on fridays to see all the special content, its why he refused to work fridays at the convinience store, or go to class on fridays. Its why Wanda shuts everything down on fridays)
     specialDescription = "Is looking at you."
 
-    constructor(theme, subtheme, jsonData) {
+    //personal stuff will be randomized (name, description, etc)
+    constructor(species_name, imageName, speciesDescription, theme, subtheme, jsonData) {
+        this.species_name = species_name;
+        this.speciesDescription = speciesDescription;
         this.theme = theme;
+        this.imageName = imageName;
         this.subtheme = subtheme;
         if (jsonData) {
             this.init(jsonData);
@@ -193,11 +207,10 @@ class Zoopanion {
         //baby_last_names
         //theme person words
         //regular first/last names
-        this.name = "Captain Default"//eventually grab theme or subtheme person word and first or last name. Captain Stanfield etc.
+        this.personal_name = "Captain Default"//eventually grab theme or subtheme person word and first or last name. Captain Stanfield etc.
         this.description = "[PERSON] Default description."
         this.specialDescription = "[PERSON] spooky description."
         this.lifespanInMinutes = 10000; //TODO grab some of the multipliers or whatever from themes to figure this out
-        this.imageName = "gutssheep"; //identically named, one png, one gif
     }
 
     getImageArray = () => {
