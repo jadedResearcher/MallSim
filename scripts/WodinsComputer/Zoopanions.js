@@ -141,12 +141,14 @@ const randomZoopanion = () => {
     return zoopanion;
 }
 
+
 //a little creature to be your friend, not a pet, a zoo panion
 class Zoopanion {
+    img_path = "scripts/WodinsComputer/Zoopanions/Regular";
     name = "Default"
     theme = TWISTING; //some zampanio type key for getting procedural data
     subtheme = HUNTING; //parents contribute to subtype directly (could match regular type), but 
-    //two images, identically named, in Regular and Sppoky folders
+    //two images, identically named, one png, one gif (for midnight/friday)
     imageName = "";
     ageSinceHatched = 0;
 
@@ -195,7 +197,7 @@ class Zoopanion {
         this.description = "[PERSON] Default description."
         this.specialDescription = "[PERSON] spooky description."
         this.lifespanInMinutes = 10000; //TODO grab some of the multipliers or whatever from themes to figure this out
-        this.imageName = "test"; //identically named, one in regular, one in spooky
+        this.imageName = "gutssheep"; //identically named, one png, one gif
     }
 
     getImageArray = () => {
@@ -203,11 +205,12 @@ class Zoopanion {
     }
 
     imagePath1 = () => {
-        return `scripts/WodinsComputer/Zoopanions/Frame1/${this.imageName}`;
+        return `${this.img_path}/${this.imageName}.png`;
     }
 
+    //may not exist
     imagePath2 = () => {
-        return `scripts/WodinsComputer/Zoopanions/Frame2/${this.imageName}`;
+        return `${this.img_path}/${this.imageName}.gif`;
     }
 }
 
