@@ -136,14 +136,26 @@ class based i guess
 (future jr immediately made it not class based, or type based, lol, no plan survives contact with me)
 */
 
-//todo add numberss station mp3 file
-const randomZoopanion = () => {
-    //for now only hunt exists
+const allZoopanions = () => {
     const types = [];
     //constructor(species_name, imageName, speciesDescription, theme, subtheme, jsonData) {
 
     types.push(new Zoopanion("Perfect Victim", "gutssheep", "The Perfect Victim smiles gently as you tear into its flesh and the juicy organs within spills out. The Perfect Victim does not blame you, or cry or do anything other than placidly allow you to do what you want, all while remaining beautiful.  Could this be a metaphor for something?", FLESH, HUNTING))
-    const zoopanion = pickFrom(types)();
+    types.push(new Zoopanion("Foul Bird", "blood_goose", "The Foul Bird is known for its mounds upon mounds of flesh. Parts can be carved off and consumed without permanent injury to the bird. Unfortunately, it does not taste very good and is mostly used in survival situations.", FLESH, FLESH))
+    types.push(new Zoopanion("Sparkle Dog", "sparkledog", "The Sparkle Dog is an ancient automaton made entirely of gold. It is said that ancient kings would keep them as guardians.", TECHNOLOGY, ROYALTY))
+    types.push(new Zoopanion("Flesh Snail", "weirdfriend", "The Flesh Snail builds its home out of scraps of meat it finds on its travels. As more flesh is added, deeper layers are consumed by its slightly acidic skin for food.", FLESH, BUGS))
+    //    types.push(new Zoopanion,"name","image","speciesdescription",TWISTING,TWISTING)
+
+    return types;
+}
+
+//todo add numberss station mp3 file
+const randomZoopanion = () => {
+    //for now only hunt exists
+
+
+
+    const zoopanion = pickFrom(allZoopanions());
     //set name, set personal description etc
     zoopanion.randomize();
     return zoopanion;
@@ -160,6 +172,7 @@ class Zoopanion {
     //two images, identically named, one png, one gif (for midnight/friday)
     imageName = "";
     ageSinceHatched = 0;
+    hueRotation = 0; //just a few degrees
 
     //"going to the Labyrinth" is the child friendly euphamism for death
     lifespanInMinutes = 24 * 60 * 7; //a week by default
@@ -179,6 +192,7 @@ class Zoopanion {
         this.species_name = species_name;
         this.speciesDescription = speciesDescription;
         this.theme = theme;
+
         this.imageName = imageName;
         this.subtheme = subtheme;
         if (jsonData) {
@@ -207,10 +221,43 @@ class Zoopanion {
         //baby_last_names
         //theme person words
         //regular first/last names
-        this.personal_name = "Captain Default"//eventually grab theme or subtheme person word and first or last name. Captain Stanfield etc.
+        //baby stuff slightly more likely, but not all
+        const first_theme = all_themes[this.theme];
+        //if don't hae a secondary theme fall back to first
+        const second_theme = this.second_theme ? all_themes[this.second_theme] : all_themes[this.theme];
+
+        const possible_first_names = [`${pickFrom(baby_first_names)}`, `${pickFrom(first_names)}`, `${pickFrom(baby_first_names)}`]
+
+        const possible_last_names = [`${pickFrom(baby_last_names)}`, `${pickFrom(last_names)}`, `${pickFrom(baby_last_names)}`]
+
+        const possible_titles = [`${pickFrom(titles)}`, `${pickFrom(titles)}`, `${pickFrom(first_theme.getPossibilitiesFor(PERSON))}`, `${pickFrom(second_theme.getPossibilitiesFor(PERSON))}`]
+
+
+        const nameOptions = [`${pickFrom(possible_last_names)}`, `${pickFrom(possible_titles)}`, `${pickFrom(possible_titles)} ${pickFrom(possible_first_names)}`, `${pickFrom(possible_titles)} ${pickFrom(possible_last_names)}`, `${pickFrom(possible_titles)} ${pickFrom(possible_first_names)} ${pickFrom(possible_last_names)}`, `${pickFrom(possible_first_names)} ${pickFrom(possible_last_names)}`, `${pickFrom(possible_first_names)}`];
+        this.hueRotation = getRandomNumberBetween(-60, 60)
+        this.personal_name = titleCase(pickFrom(nameOptions));
         this.description = "[PERSON] Default description."
         this.specialDescription = "[PERSON] spooky description."
         this.lifespanInMinutes = 10000; //TODO grab some of the multipliers or whatever from themes to figure this out
+    }
+
+    renderForOffice = (ele) => {
+        const container = createElementWithClassAndParent("div", ele, "office-zoopanion");
+        const photoEle = createElementWithClassAndParent("figure", container, "photo");
+
+        const imageEle = createElementWithClassAndParent("img", photoEle);
+        imageEle.src = this.imagePath1();
+        imageEle.style.filter = `hue-rotate(${this.hueRotation}deg)`;
+
+        const nameEle = createElementWithClassAndParent("figcaption", photoEle);
+        nameEle.innerHTML = `<span class='office-name'><b>${this.personal_name}</b></span> <div class='office-species'>the ${this.species_name}</div>`;
+
+        const descEle = createElementWithClassAndParent("div", container, 'blurb');
+        descEle.innerText = this.description;
+
+        const descElePokedex = createElementWithClassAndParent("div", container, 'pokedex');
+        descElePokedex.innerText = this.speciesDescription;
+
     }
 
     getImageArray = () => {

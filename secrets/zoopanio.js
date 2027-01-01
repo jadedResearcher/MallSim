@@ -55,17 +55,36 @@ if an animal is ready to leave for the maze it automatically leaves its enclosur
     the game is called Zoopanio because of the ZooPanions
 
     wodin thinks zampanio is called that because its a refernce to this obscure game
+
+    this is me testing the stuff.
     
     `
 
     const script = document.createElement("script");
     script.src = "scripts/WodinsComputer/Zoopanions.js";
     const body = document.querySelector("body")
+    const head = document.querySelector("head");
+
+    const style = document.createElement("link");
+    style.rel = "stylesheet";
+    style.href = "computer.css";
+    head.append(style)
     body.append(script);
-    script.onload = () => {
-        const zoo = new ZoopanionsGame();
-        body.innerHTML = ``;
-        zoo.render(body);
+    script.onload = async () => {
+        if (Object.values(all_themes).length === 0) {
+            await initThemes();
+        }
+        console.log("JR NOTE: ", src)
+        body.innerHTML = `<h1>Zoopanio render test</h1>`;
+        const zoopanions = allZoopanions();
+        for (let i = 0; i < 13; i++) {
+            zoopanions.push(randomZoopanion());
+        }
+        const container = createElementWithClassAndParent("div", body, "office-zoopanions");
+
+        for (const z of zoopanions) {
+            z.renderForOffice(container);
+        }
 
     }
 

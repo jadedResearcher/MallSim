@@ -202,6 +202,72 @@ button {
   height: 90vh;
 }
 
+.office-zoopanions {
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  justify-content: space-between;
+  padding: 31px;
+  font-family: gamer;
+
+}
+
+.office-zoopanion {
+  border: 3px solid rgb(45, 30, 9);
+  height: 500px;
+  letter-spacing: -1px;
+  line-height: 14px;
+  width: 250px;
+  padding: 13px;
+  background-color: #f8efba;
+  overflow-y: scroll;
+}
+
+.office-zoopanion .photo {
+  background-color: #ffffff;
+  padding: 15px 15px 25px 15px;
+  margin-left: auto;
+  width: 170px;
+  margin-right: auto;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+}
+
+.photo figcaption {
+  font-size: 12px;
+  letter-spacing: -1px;
+  padding-top: 5px;
+}
+
+.office-species {
+  font-size: 10px;
+}
+
+.blurb {
+  font-style: italic;
+  font-weight: lighter;
+  font-size: 12px;
+}
+
+.pokedex {
+  font-size: 12px;
+  border-top: 1px solid black;
+  padding-top: 13px;
+}
+
+.office-species {
+  padding-top: 8px;
+}
+
+.office-zoopanion img {
+  width: 150px;
+  height: 150px;
+  background-color: rgb(35, 33, 33);
+  object-fit: contain;
+  padding: 10px;
+
+}
+
 .zoopanio {
   width: 100vw;
   height: 90vh;

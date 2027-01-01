@@ -526,6 +526,7 @@ REALLY FUN STUFF
 MIGHT NEED TO DIVE MORE INTO THIS RABBIT HOLE, LULZ
 
 `;
+//https://www.reddit.com/r/internetcollection/comments/kn7hsf/the_longest_text_ever_i_think/
 
 //using the audio context (like i did for corn maze)
 //cuz the House in lavinraca this year taught me that 

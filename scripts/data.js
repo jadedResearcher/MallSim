@@ -202,6 +202,7 @@ const titles_raw = `Abbess
 const titles = titles_raw.split("\n")
 
 const baby_first_names_raw = `Albert
+Alya
     Arnold
     War
     Famine
@@ -219,6 +220,7 @@ const baby_first_names_raw = `Albert
     Chuck
     Crow
     Donut
+    Eve
     Duncan
     Ender
     Farmstink
@@ -228,6 +230,7 @@ const baby_first_names_raw = `Albert
     George
     Gordon
     Grubby
+    Hallow
     Hannibal
     Harvey
     Hugo
@@ -256,6 +259,7 @@ const baby_first_names_raw = `Albert
     Misty
     Morgan
     Nic
+    Nuggan
     Nikalo
     Obnoxio
     Oswald
@@ -3221,7 +3225,9 @@ const keysToThemes = (theme_keys) => {
 //tiers of 0 will be initialized when in use 
 //(YES this means that if the first player to use "Healing" theme has it high tier it will be high for EVERYONE. deal with tihs. )
 function initThemes() {
+    console.log("JR NOTE: initalizing themes")
     //TODO eventually have each of these maps be a separate json file by key
+    //2027 JR: lol thats never happening.
     initThemeParts();
     checkIfAllKeysPresent();
     for (let key of keys) {
