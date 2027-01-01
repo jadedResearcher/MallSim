@@ -359,6 +359,7 @@ class Entity {
     dead = false;
     musical = false; //hey how could this be bad???
     corrupted = false;
+    zoopanion;//you can get a little zoopanion to hang out with you
     hunter = false; //hunters are not prey
     preparedToKill = false;
     sprite_aspect = Object.keys(aspect_mapping)[0];

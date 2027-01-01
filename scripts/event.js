@@ -1932,6 +1932,58 @@ When they finally understand what happened, it is far too late. There is blood e
 
 const parkerEncounter = makeEventSubType(`Parker Encounter`, parkerCheck, parkerEncounterapplyResult);
 
+//////////////////////////
+
+
+
+
+zoopaniointernalConditionCheck = (game, location) => {
+    const tongue = getPartyHighestTongue(location.livingNonMannequinPlayers())
+
+
+    //true random, nothing from Vik can be predicted or understood
+    return `${game.rand.initial_seed}`.includes(200);
+}
+
+zoopanioApplyResult = (game, location, parent, me) => {
+    const tongue = getPartyHighestTongue(location.livingNonMannequinPlayers());
+
+    const hasZoopanionAlready = () => {
+
+        const ele = createElementWithClassAndParent("div", cont, "sub-story-beat");
+        const img = tongue.zoopanion.getGraphicWithHue();
+        cont.append(img)
+        ele.innerHTML = `${tongue.nameHTML()}  watches their Zoopanion, ${tongue.zoopanion.personal_name} cavort cutely.`
+    }
+
+    const acquiresZoopanion = () => {
+        console.log("JR NOTE: rand is", game.rand)
+        const zoopanion = randomZoopanion(game.rand);
+        tongue.zoopanion = zoopanion;
+        const ele = createElementWithClassAndParent("div", cont, "sub-story-beat");
+
+        const img = tongue.zoopanion.getGraphicWithHue();
+        cont.append(img)
+        ele.innerHTML = `${tongue.nameHTML()} is surprised to find a little creature scurrying about. It seems friendly, proudly displaying a tag secured to it reading: "my name is ${zoopanion.personal_name} and i am a ${zoopanion.species_name}! I am your very own Zoopanion!".<br><Br>Looks like they have a companion now!`
+    }
+
+
+    const cont = createElementWithClassAndParent("div", parent, "sub-story-beat");
+
+    const h3 = createElementWithClassAndParent("h3", cont);
+    h3.innerText = "Important Event: " + me.name;
+
+    if (tongue.zoopanion) {
+        hasZoopanionAlready();
+    } else {
+        acquiresZoopanion();
+    }
+
+
+}
+
+const zoopanioEncounter = makeEventSubType("Zoopanion Acquired", zoopaniointernalConditionCheck, zoopanioApplyResult);
+
 
 ///////////////////////////////
 
@@ -3490,7 +3542,7 @@ witherby is absolutely convinced that ria is his opposite
 
 
 //keep this as a constant and do NOT modify it, sessions should reset from this
-const generalEventsOriginal = [corruptionEvent, noWayOut, riaWarn, devonaEvent, nevilleEncounter, camilleBreathe, yongkiKill, lolAlmostForgotK, dramaticStormOff, ethicallyLootCorpse, wastesDoBullshit, hydrationStation]
+const generalEventsOriginal = [corruptionEvent, noWayOut, zoopanioEncounter, riaWarn, devonaEvent, nevilleEncounter, camilleBreathe, yongkiKill, lolAlmostForgotK, dramaticStormOff, ethicallyLootCorpse, wastesDoBullshit, hydrationStation]
 //the events ANY room can have, not just shops
 
 if (isItFridayOrMidnight()) {

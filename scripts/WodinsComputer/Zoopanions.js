@@ -150,14 +150,16 @@ const allZoopanions = () => {
 }
 
 //todo add numberss station mp3 file
-const randomZoopanion = () => {
+const randomZoopanion = (optionalRand) => {
     //for now only hunt exists
+    if (!optionalRand) {
+        optionalRand = new SeededRandom(performance.now());
+    }
 
 
-
-    const zoopanion = pickFrom(allZoopanions());
+    const zoopanion = optionalRand.pickFrom(allZoopanions());
     //set name, set personal description etc
-    zoopanion.randomize();
+    zoopanion.randomize(optionalRand);
     return zoopanion;
 }
 
@@ -198,7 +200,7 @@ class Zoopanion {
         if (jsonData) {
             this.init(jsonData);
         } else {
-            this.randomize();
+            this.randomize(new SeededRandom(performance.now()));
         }
     }
 
@@ -214,7 +216,7 @@ class Zoopanion {
         }
     }
 
-    randomize() {
+    randomize(rand) {
         //does nothing by default.
         //titles_raw
         //baby_first_names
@@ -226,28 +228,50 @@ class Zoopanion {
         //if don't hae a secondary theme fall back to first
         const second_theme = this.second_theme ? all_themes[this.second_theme] : all_themes[this.theme];
 
-        const possible_first_names = [`${pickFrom(baby_first_names)}`, `${pickFrom(first_names)}`, `${pickFrom(baby_first_names)}`]
+        const possible_first_names = [`${rand.pickFrom(baby_first_names)}`, `${rand.pickFrom(first_names)}`, `${rand.pickFrom(baby_first_names)}`]
 
-        const possible_last_names = [`${pickFrom(baby_last_names)}`, `${pickFrom(last_names)}`, `${pickFrom(baby_last_names)}`]
+        const possible_last_names = [`${rand.pickFrom(baby_last_names)}`, `${rand.pickFrom(last_names)}`, `${rand.pickFrom(baby_last_names)}`]
 
-        const possible_titles = [`${pickFrom(titles)}`, `${pickFrom(titles)}`, `${pickFrom(first_theme.getPossibilitiesFor(PERSON))}`, `${pickFrom(second_theme.getPossibilitiesFor(PERSON))}`]
+        const possible_titles = [`${rand.pickFrom(titles)}`, `${rand.pickFrom(titles)}`, `${rand.pickFrom(first_theme.getPossibilitiesFor(PERSON))}`, `${rand.pickFrom(second_theme.getPossibilitiesFor(PERSON))}`]
+
+        const possible_traits = ["ordinary", `${rand.pickFrom(first_theme.getPossibilitiesFor(INSULT))}`, `${rand.pickFrom(second_theme.getPossibilitiesFor(INSULT))}`, `${rand.pickFrom(first_theme.getPossibilitiesFor(ADJ))}`, `${rand.pickFrom(second_theme.getPossibilitiesFor(ADJ))}`, `${rand.pickFrom(first_theme.getPossibilitiesFor(COMPLIMENT))}`, `${rand.pickFrom(second_theme.getPossibilitiesFor(COMPLIMENT))}`];
+        console.log("JR NOTE: possible traits are", possible_traits)
+        const nameOptions = [`${rand.pickFrom(possible_last_names)}`, `${rand.pickFrom(possible_titles)}`, `${rand.pickFrom(possible_titles)} ${rand.pickFrom(possible_first_names)}`, `${rand.pickFrom(possible_titles)} ${rand.pickFrom(possible_last_names)}`, `${rand.pickFrom(possible_titles)} ${rand.pickFrom(possible_first_names)} ${rand.pickFrom(possible_last_names)}`, `${rand.pickFrom(possible_first_names)} ${rand.pickFrom(possible_last_names)}`, `${rand.pickFrom(possible_first_names)}`];
+        this.personal_name = titleCase(rand.pickFrom(nameOptions));
 
 
-        const nameOptions = [`${pickFrom(possible_last_names)}`, `${pickFrom(possible_titles)}`, `${pickFrom(possible_titles)} ${pickFrom(possible_first_names)}`, `${pickFrom(possible_titles)} ${pickFrom(possible_last_names)}`, `${pickFrom(possible_titles)} ${pickFrom(possible_first_names)} ${pickFrom(possible_last_names)}`, `${pickFrom(possible_first_names)} ${pickFrom(possible_last_names)}`, `${pickFrom(possible_first_names)}`];
-        this.hueRotation = getRandomNumberBetween(-60, 60)
-        this.personal_name = titleCase(pickFrom(nameOptions));
-        this.description = "[PERSON] Default description."
+        //trait should map to color 1:1
+        const possibleHues = [];
+        for (let i = 0; i < possible_traits.length; i++) {
+            possibleHues.push((-20 * i) + possible_traits.length * 10);
+        }
+        console.log("JR NOTE: possible hues", possibleHues)
+
+        const trait_index = rand.getRandomNumberBetween(0, possible_traits.length - 1);
+        this.hueRotation = possibleHues[trait_index]
+
+        const trait = possible_traits[trait_index];
+
+        console.log("JR NOTE: chosen trait is", trait)
+        //their color determines their description, just so theres a quick 'oh this is what they're like' if you need it
+        this.description = `They seem ${rand.pickFrom(["very", "sort of", "kind of", "a little", "extremely", "very", ""])} ${trait}.`
         this.specialDescription = "[PERSON] spooky description."
         this.lifespanInMinutes = 10000; //TODO grab some of the multipliers or whatever from themes to figure this out
+    }
+
+    getGraphicWithHue = () => {
+        const imageEle = document.createElement("img")
+        imageEle.src = this.imagePath1();
+        imageEle.style.filter = `hue-rotate(${this.hueRotation}deg)`;
+        return imageEle;
     }
 
     renderForOffice = (ele) => {
         const container = createElementWithClassAndParent("div", ele, "office-zoopanion");
         const photoEle = createElementWithClassAndParent("figure", container, "photo");
 
-        const imageEle = createElementWithClassAndParent("img", photoEle);
-        imageEle.src = this.imagePath1();
-        imageEle.style.filter = `hue-rotate(${this.hueRotation}deg)`;
+        const imageEle = this.getGraphicWithHue();
+        photoEle.append(imageEle)
 
         const nameEle = createElementWithClassAndParent("figcaption", photoEle);
         nameEle.innerHTML = `<span class='office-name'><b>${this.personal_name}</b></span> <div class='office-species'>the ${this.species_name}</div>`;
