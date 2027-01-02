@@ -132,6 +132,8 @@ const clearScreen = () => {
 
 //immediately envoked function does't run into namespacign issues
 (() => {
+    alert("JR NOTE: work in progress as of 1/2/2027, be warned")
+
     renderWodinsComputer();
 
 

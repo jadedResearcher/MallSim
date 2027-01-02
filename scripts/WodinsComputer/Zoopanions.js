@@ -24,7 +24,7 @@ class ZoopanionsGame {
     }
     //rabbit hole when render to body, wodins computer will render to internal window
     render = (ele) => {
-        this.container = createElementWithClassAndParent("div", ele, "zoopanio");
+        this.container = ele;
         this.renderTitleScreen();
         //lets it turn its audio off and clean anything else up needed on window close
         let actuallyRendering = this.container.isConnected;
@@ -47,8 +47,14 @@ class ZoopanionsGame {
     }
 
     renderTitleScreen = () => {
-        const button = createElementWithClassAndParent("button", this.container);
+        const imageEle = createElementWithClassAndParent("img", this.container, "hub-image");
+        imageEle.src = "scripts/WodinsComputer/Zoopanions/hub_one_unlocked.png";
+
+        const button = createElementWithClassAndParent("button", this.container, "enter-button");
         button.innerText = "ZOOPANIONS";
+        imageEle.onclick = () => {
+            this.renderHub();
+        }
         button.onclick = () => {
             this.renderHub();
         }

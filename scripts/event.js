@@ -1938,15 +1938,19 @@ const parkerEncounter = makeEventSubType(`Parker Encounter`, parkerCheck, parker
 
 
 zoopaniointernalConditionCheck = (game, location) => {
-    const tongue = getPartyHighestTongue(location.livingNonMannequinPlayers())
 
 
     //true random, nothing from Vik can be predicted or understood
-    return `${game.rand.initial_seed}`.includes(200);
+    return `${game.rand.initial_seed}`.includes(200) && game.rand.nextDouble() > 0.55;
 }
 
 zoopanioApplyResult = (game, location, parent, me) => {
+
     const tongue = getPartyHighestTongue(location.livingNonMannequinPlayers());
+    if (!tongue) {
+        const ele = createElementWithClassAndParent("div", cont, "sub-story-beat");
+        ele.innerHTML = "What is going on?"
+    }
 
     const hasZoopanionAlready = () => {
 
